@@ -40,5 +40,9 @@ git clone https://github.com/shoaib221/MicroMaker.git
 cd MicroMaker
 npm install
 npm run dev
+```
 
+### Target Problems
+- Learning NextJS
+- Stripe Payment Integration
 
