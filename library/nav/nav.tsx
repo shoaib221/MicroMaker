@@ -28,7 +28,7 @@ const navItems: NavItem[] = [
 export function AppLogo() {
     return (
         <div className="flex items-center gap-2">
-            <ThemeButton1 />
+            
             <Link href="/" className="text-xl font-bold flex items-center gap-2 text-(--color3)">
                 <SiTask className="text-(--color3)" size={24} />
                 MicroMaker
