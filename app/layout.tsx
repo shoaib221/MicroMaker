@@ -11,9 +11,6 @@ import { NavProvider } from "@/library/nav/context";
 import { Inter, Berkshire_Swash, Google_Sans_Code, Merienda, Merriweather } from "next/font/google";
 
 
-
-
-
 const merienda = Merienda({
 	variable: "--font-merienda",
 	subsets: ["latin"],
@@ -63,6 +60,7 @@ export default function RootLayout({
 							<NavProvider>
 
 							<Navbar />
+							<div className="h-16" ></div>
 							{children}
 							<Footer />
 

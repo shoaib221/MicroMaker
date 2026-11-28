@@ -4,11 +4,9 @@
 import { useRouter, usePathname } from "next/navigation";
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { ThemeButton, ThemeButton1 } from '@/library/theme/theme1';
 import { useAuthContext } from '../auth/context';
 import { SiTask } from "react-icons/si";
-import { IoMdMenu } from "react-icons/io";
-import { RxCross1 } from "react-icons/rx";
+import { FaChevronUp, FaChevronDown } from "react-icons/fa";
 
 
 type NavItem = {
@@ -56,23 +54,17 @@ export function Navbar() {
     }, [pathName])
 
     return (
-        <nav className="w-full border-b">
+        <nav className="w-full border-b fixed top-0 left-0 right-0 bg-(--color1) z-50">
             <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3">
                 {/* Logo */}
 
-                <button
-                    onClick={() => setIsOpen(!isOpen)}
-                    className="md:hidden text-(--color3)"
-                    aria-label="Toggle menu"
-                >
-                    { isOpen ? <RxCross1 /> : <IoMdMenu /> }
+                <button className="md:hidden" onClick={() => setIsOpen( prev => !prev ) } >
+                    { isOpen ? <FaChevronUp size={16} /> : <FaChevronDown size={16} /> }
                 </button>
 
                 <AppLogo />
 
-
-
-
+                
 
                 {/* Desktop Menu */}
                 <div className="hidden space-x-6 md:flex">

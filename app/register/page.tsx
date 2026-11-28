@@ -148,7 +148,7 @@ export default function RegisterForm() {
                         >
                             <option value="">Select role</option>
                             <option value="worker">Worker</option>
-                            <option value="buyer">Buyer</option>
+                            <option value="buyer">Employer</option>
 
                         </select>
 
