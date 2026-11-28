@@ -12,7 +12,7 @@ export const envVar = {
 
     port: Number(getEnv("PORT") ?? 3000),
 
-    appUrl: getEnv("APP_URL") ?? "",
+    
 
     databaseUrl: getEnv("DATABASE_URL") ?? "",
 
