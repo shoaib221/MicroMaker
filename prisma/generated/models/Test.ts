@@ -137,7 +137,7 @@ export type TestGroupByOutputType = {
   _max: TestMaxAggregateOutputType | null
 }
 
-type GetTestGroupByPayload<T extends TestGroupByArgs> = Prisma.PrismaPromise<
+export type GetTestGroupByPayload<T extends TestGroupByArgs> = Prisma.PrismaPromise<
   Array<
     Prisma.PickEnumerable<TestGroupByOutputType, T['by']> &
       {
@@ -870,6 +870,11 @@ export type TestFindManyArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
    * Skip the first `n` Tests.
    */
   skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of Tests.
+   */
   distinct?: Prisma.TestScalarFieldEnum | Prisma.TestScalarFieldEnum[]
 }
 

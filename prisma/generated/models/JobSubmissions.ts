@@ -165,7 +165,7 @@ export type JobSubmissionsGroupByOutputType = {
   _max: JobSubmissionsMaxAggregateOutputType | null
 }
 
-type GetJobSubmissionsGroupByPayload<T extends JobSubmissionsGroupByArgs> = Prisma.PrismaPromise<
+export type GetJobSubmissionsGroupByPayload<T extends JobSubmissionsGroupByArgs> = Prisma.PrismaPromise<
   Array<
     Prisma.PickEnumerable<JobSubmissionsGroupByOutputType, T['by']> &
       {
@@ -1283,6 +1283,11 @@ export type JobSubmissionsFindManyArgs<ExtArgs extends runtime.Types.Extensions.
    * Skip the first `n` JobSubmissions.
    */
   skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of JobSubmissions.
+   */
   distinct?: Prisma.JobSubmissionsScalarFieldEnum | Prisma.JobSubmissionsScalarFieldEnum[]
 }
 
