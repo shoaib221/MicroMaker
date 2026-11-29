@@ -8,24 +8,23 @@ datasource db {
 }
 
 model User {
-  id                String    @id @default(cuid())
+  id                String           @id @default(cuid())
   name              String?
-  email             String    @unique
+  email             String           @unique
   emailVerified     DateTime?
   image             String?
   password          String
-  role              String    @default("worker")
-  coins             Int       @default(0)
-  stripe_account_id String?   @unique
+  role              String           @default("worker")
+  coins             Int              @default(0)
+  stripe_account_id String?          @unique
   accounts          Account[]
+  jobs              Job[]            @relation("employer")
+  jobSubmissions    JobSubmissions[]
   sessions          Session[]
-  jobs              Job[]     @relation("employer")
-  jobsAsEmployee    Job[]     @relation("JobAsEmployee")
-
-  transactions   Transaction[]
-  sentCoins      Transaction[]    @relation("Sender")
-  receivedCoins  Transaction[]    @relation("Receiver")
-  jobSubmissions JobSubmissions[]
+  receivedCoins     Transaction[]    @relation("Receiver")
+  sentCoins         Transaction[]    @relation("Sender")
+  transactions      Transaction[]
+  jobsAsEmployee    Job[]            @relation("JobAsEmployee")
 }
 
 model Account {
@@ -72,17 +71,17 @@ model Job {
   title              String
   description        String?
   salary             Int
-  employerId         String
-  employer           User             @relation("employer", fields: [employerId], references: [id], onDelete: Cascade)
-  employees          User[]           @relation("JobAsEmployee")
-  required_employees Int              @default(1)
-  deadline           DateTime
-  submission_info    String?
-  imageUrl           String?
-  submissions        JobSubmissions[]
   categoryId         String
-  category           JobCategory      @relation(fields: [categoryId], references: [id], onDelete: Cascade)
   createdAt          DateTime         @default(now())
+  deadline           DateTime
+  employerId         String
+  imageUrl           String?
+  required_employees Int              @default(1)
+  submission_info    String?
+  category           JobCategory      @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  employer           User             @relation("employer", fields: [employerId], references: [id], onDelete: Cascade)
+  submissions        JobSubmissions[]
+  employees          User[]           @relation("JobAsEmployee")
 }
 
 model JobCategory {
@@ -96,15 +95,15 @@ model Transaction {
   id                String   @id @default(cuid())
   amount            Int
   userId            String?
-  user              User?    @relation(fields: [userId], references: [id], onDelete: Cascade)
   type              String   @default("cashin")
   senderId          String?
   receiverId        String?
   status            String?  @default("pending")
-  sender            User?    @relation("Sender", fields: [senderId], references: [id], onDelete: Cascade)
-  receiver          User?    @relation("Receiver", fields: [receiverId], references: [id], onDelete: Cascade)
   stripe_session_id String?  @unique
   createdAt         DateTime @default(now())
+  receiver          User?    @relation("Receiver", fields: [receiverId], references: [id], onDelete: Cascade)
+  sender            User?    @relation("Sender", fields: [senderId], references: [id], onDelete: Cascade)
+  user              User?    @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
 
 model JobSubmissions {
@@ -114,7 +113,6 @@ model JobSubmissions {
   credential String
   createdAt  DateTime @default(now())
   status     String   @default("pending")
-
-  job      Job  @relation(fields: [jobId], references: [id], onDelete: Cascade)
-  employee User @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+  employee   User     @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+  job        Job      @relation(fields: [jobId], references: [id], onDelete: Cascade)
 }

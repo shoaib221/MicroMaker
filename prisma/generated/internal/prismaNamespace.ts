@@ -1182,13 +1182,13 @@ export const JobScalarFieldEnum = {
   title: 'title',
   description: 'description',
   salary: 'salary',
-  employerId: 'employerId',
-  required_employees: 'required_employees',
-  deadline: 'deadline',
-  submission_info: 'submission_info',
-  imageUrl: 'imageUrl',
   categoryId: 'categoryId',
-  createdAt: 'createdAt'
+  createdAt: 'createdAt',
+  deadline: 'deadline',
+  employerId: 'employerId',
+  imageUrl: 'imageUrl',
+  required_employees: 'required_employees',
+  submission_info: 'submission_info'
 } as const
 
 export type JobScalarFieldEnum = (typeof JobScalarFieldEnum)[keyof typeof JobScalarFieldEnum]

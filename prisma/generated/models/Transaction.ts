@@ -248,9 +248,9 @@ export type TransactionWhereInput = {
   status?: Prisma.StringNullableFilter<"Transaction"> | string | null
   stripe_session_id?: Prisma.StringNullableFilter<"Transaction"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Transaction"> | Date | string
-  user?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
-  sender?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   receiver?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+  sender?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+  user?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
 }
 
 export type TransactionOrderByWithRelationInput = {
@@ -263,9 +263,9 @@ export type TransactionOrderByWithRelationInput = {
   status?: Prisma.SortOrderInput | Prisma.SortOrder
   stripe_session_id?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
-  user?: Prisma.UserOrderByWithRelationInput
-  sender?: Prisma.UserOrderByWithRelationInput
   receiver?: Prisma.UserOrderByWithRelationInput
+  sender?: Prisma.UserOrderByWithRelationInput
+  user?: Prisma.UserOrderByWithRelationInput
 }
 
 export type TransactionWhereUniqueInput = Prisma.AtLeast<{
@@ -281,9 +281,9 @@ export type TransactionWhereUniqueInput = Prisma.AtLeast<{
   receiverId?: Prisma.StringNullableFilter<"Transaction"> | string | null
   status?: Prisma.StringNullableFilter<"Transaction"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Transaction"> | Date | string
-  user?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
-  sender?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   receiver?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+  sender?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+  user?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
 }, "id" | "stripe_session_id">
 
 export type TransactionOrderByWithAggregationInput = {
@@ -325,9 +325,9 @@ export type TransactionCreateInput = {
   status?: string | null
   stripe_session_id?: string | null
   createdAt?: Date | string
-  user?: Prisma.UserCreateNestedOneWithoutTransactionsInput
-  sender?: Prisma.UserCreateNestedOneWithoutSentCoinsInput
   receiver?: Prisma.UserCreateNestedOneWithoutReceivedCoinsInput
+  sender?: Prisma.UserCreateNestedOneWithoutSentCoinsInput
+  user?: Prisma.UserCreateNestedOneWithoutTransactionsInput
 }
 
 export type TransactionUncheckedCreateInput = {
@@ -349,9 +349,9 @@ export type TransactionUpdateInput = {
   status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stripe_session_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  user?: Prisma.UserUpdateOneWithoutTransactionsNestedInput
-  sender?: Prisma.UserUpdateOneWithoutSentCoinsNestedInput
   receiver?: Prisma.UserUpdateOneWithoutReceivedCoinsNestedInput
+  sender?: Prisma.UserUpdateOneWithoutSentCoinsNestedInput
+  user?: Prisma.UserUpdateOneWithoutTransactionsNestedInput
 }
 
 export type TransactionUncheckedUpdateInput = {
@@ -453,10 +453,10 @@ export type TransactionSumOrderByAggregateInput = {
   amount?: Prisma.SortOrder
 }
 
-export type TransactionCreateNestedManyWithoutUserInput = {
-  create?: Prisma.XOR<Prisma.TransactionCreateWithoutUserInput, Prisma.TransactionUncheckedCreateWithoutUserInput> | Prisma.TransactionCreateWithoutUserInput[] | Prisma.TransactionUncheckedCreateWithoutUserInput[]
-  connectOrCreate?: Prisma.TransactionCreateOrConnectWithoutUserInput | Prisma.TransactionCreateOrConnectWithoutUserInput[]
-  createMany?: Prisma.TransactionCreateManyUserInputEnvelope
+export type TransactionCreateNestedManyWithoutReceiverInput = {
+  create?: Prisma.XOR<Prisma.TransactionCreateWithoutReceiverInput, Prisma.TransactionUncheckedCreateWithoutReceiverInput> | Prisma.TransactionCreateWithoutReceiverInput[] | Prisma.TransactionUncheckedCreateWithoutReceiverInput[]
+  connectOrCreate?: Prisma.TransactionCreateOrConnectWithoutReceiverInput | Prisma.TransactionCreateOrConnectWithoutReceiverInput[]
+  createMany?: Prisma.TransactionCreateManyReceiverInputEnvelope
   connect?: Prisma.TransactionWhereUniqueInput | Prisma.TransactionWhereUniqueInput[]
 }
 
@@ -467,24 +467,10 @@ export type TransactionCreateNestedManyWithoutSenderInput = {
   connect?: Prisma.TransactionWhereUniqueInput | Prisma.TransactionWhereUniqueInput[]
 }
 
-export type TransactionCreateNestedManyWithoutReceiverInput = {
-  create?: Prisma.XOR<Prisma.TransactionCreateWithoutReceiverInput, Prisma.TransactionUncheckedCreateWithoutReceiverInput> | Prisma.TransactionCreateWithoutReceiverInput[] | Prisma.TransactionUncheckedCreateWithoutReceiverInput[]
-  connectOrCreate?: Prisma.TransactionCreateOrConnectWithoutReceiverInput | Prisma.TransactionCreateOrConnectWithoutReceiverInput[]
-  createMany?: Prisma.TransactionCreateManyReceiverInputEnvelope
-  connect?: Prisma.TransactionWhereUniqueInput | Prisma.TransactionWhereUniqueInput[]
-}
-
-export type TransactionUncheckedCreateNestedManyWithoutUserInput = {
+export type TransactionCreateNestedManyWithoutUserInput = {
   create?: Prisma.XOR<Prisma.TransactionCreateWithoutUserInput, Prisma.TransactionUncheckedCreateWithoutUserInput> | Prisma.TransactionCreateWithoutUserInput[] | Prisma.TransactionUncheckedCreateWithoutUserInput[]
   connectOrCreate?: Prisma.TransactionCreateOrConnectWithoutUserInput | Prisma.TransactionCreateOrConnectWithoutUserInput[]
   createMany?: Prisma.TransactionCreateManyUserInputEnvelope
-  connect?: Prisma.TransactionWhereUniqueInput | Prisma.TransactionWhereUniqueInput[]
-}
-
-export type TransactionUncheckedCreateNestedManyWithoutSenderInput = {
-  create?: Prisma.XOR<Prisma.TransactionCreateWithoutSenderInput, Prisma.TransactionUncheckedCreateWithoutSenderInput> | Prisma.TransactionCreateWithoutSenderInput[] | Prisma.TransactionUncheckedCreateWithoutSenderInput[]
-  connectOrCreate?: Prisma.TransactionCreateOrConnectWithoutSenderInput | Prisma.TransactionCreateOrConnectWithoutSenderInput[]
-  createMany?: Prisma.TransactionCreateManySenderInputEnvelope
   connect?: Prisma.TransactionWhereUniqueInput | Prisma.TransactionWhereUniqueInput[]
 }
 
@@ -495,17 +481,31 @@ export type TransactionUncheckedCreateNestedManyWithoutReceiverInput = {
   connect?: Prisma.TransactionWhereUniqueInput | Prisma.TransactionWhereUniqueInput[]
 }
 
-export type TransactionUpdateManyWithoutUserNestedInput = {
+export type TransactionUncheckedCreateNestedManyWithoutSenderInput = {
+  create?: Prisma.XOR<Prisma.TransactionCreateWithoutSenderInput, Prisma.TransactionUncheckedCreateWithoutSenderInput> | Prisma.TransactionCreateWithoutSenderInput[] | Prisma.TransactionUncheckedCreateWithoutSenderInput[]
+  connectOrCreate?: Prisma.TransactionCreateOrConnectWithoutSenderInput | Prisma.TransactionCreateOrConnectWithoutSenderInput[]
+  createMany?: Prisma.TransactionCreateManySenderInputEnvelope
+  connect?: Prisma.TransactionWhereUniqueInput | Prisma.TransactionWhereUniqueInput[]
+}
+
+export type TransactionUncheckedCreateNestedManyWithoutUserInput = {
   create?: Prisma.XOR<Prisma.TransactionCreateWithoutUserInput, Prisma.TransactionUncheckedCreateWithoutUserInput> | Prisma.TransactionCreateWithoutUserInput[] | Prisma.TransactionUncheckedCreateWithoutUserInput[]
   connectOrCreate?: Prisma.TransactionCreateOrConnectWithoutUserInput | Prisma.TransactionCreateOrConnectWithoutUserInput[]
-  upsert?: Prisma.TransactionUpsertWithWhereUniqueWithoutUserInput | Prisma.TransactionUpsertWithWhereUniqueWithoutUserInput[]
   createMany?: Prisma.TransactionCreateManyUserInputEnvelope
+  connect?: Prisma.TransactionWhereUniqueInput | Prisma.TransactionWhereUniqueInput[]
+}
+
+export type TransactionUpdateManyWithoutReceiverNestedInput = {
+  create?: Prisma.XOR<Prisma.TransactionCreateWithoutReceiverInput, Prisma.TransactionUncheckedCreateWithoutReceiverInput> | Prisma.TransactionCreateWithoutReceiverInput[] | Prisma.TransactionUncheckedCreateWithoutReceiverInput[]
+  connectOrCreate?: Prisma.TransactionCreateOrConnectWithoutReceiverInput | Prisma.TransactionCreateOrConnectWithoutReceiverInput[]
+  upsert?: Prisma.TransactionUpsertWithWhereUniqueWithoutReceiverInput | Prisma.TransactionUpsertWithWhereUniqueWithoutReceiverInput[]
+  createMany?: Prisma.TransactionCreateManyReceiverInputEnvelope
   set?: Prisma.TransactionWhereUniqueInput | Prisma.TransactionWhereUniqueInput[]
   disconnect?: Prisma.TransactionWhereUniqueInput | Prisma.TransactionWhereUniqueInput[]
   delete?: Prisma.TransactionWhereUniqueInput | Prisma.TransactionWhereUniqueInput[]
   connect?: Prisma.TransactionWhereUniqueInput | Prisma.TransactionWhereUniqueInput[]
-  update?: Prisma.TransactionUpdateWithWhereUniqueWithoutUserInput | Prisma.TransactionUpdateWithWhereUniqueWithoutUserInput[]
-  updateMany?: Prisma.TransactionUpdateManyWithWhereWithoutUserInput | Prisma.TransactionUpdateManyWithWhereWithoutUserInput[]
+  update?: Prisma.TransactionUpdateWithWhereUniqueWithoutReceiverInput | Prisma.TransactionUpdateWithWhereUniqueWithoutReceiverInput[]
+  updateMany?: Prisma.TransactionUpdateManyWithWhereWithoutReceiverInput | Prisma.TransactionUpdateManyWithWhereWithoutReceiverInput[]
   deleteMany?: Prisma.TransactionScalarWhereInput | Prisma.TransactionScalarWhereInput[]
 }
 
@@ -523,21 +523,7 @@ export type TransactionUpdateManyWithoutSenderNestedInput = {
   deleteMany?: Prisma.TransactionScalarWhereInput | Prisma.TransactionScalarWhereInput[]
 }
 
-export type TransactionUpdateManyWithoutReceiverNestedInput = {
-  create?: Prisma.XOR<Prisma.TransactionCreateWithoutReceiverInput, Prisma.TransactionUncheckedCreateWithoutReceiverInput> | Prisma.TransactionCreateWithoutReceiverInput[] | Prisma.TransactionUncheckedCreateWithoutReceiverInput[]
-  connectOrCreate?: Prisma.TransactionCreateOrConnectWithoutReceiverInput | Prisma.TransactionCreateOrConnectWithoutReceiverInput[]
-  upsert?: Prisma.TransactionUpsertWithWhereUniqueWithoutReceiverInput | Prisma.TransactionUpsertWithWhereUniqueWithoutReceiverInput[]
-  createMany?: Prisma.TransactionCreateManyReceiverInputEnvelope
-  set?: Prisma.TransactionWhereUniqueInput | Prisma.TransactionWhereUniqueInput[]
-  disconnect?: Prisma.TransactionWhereUniqueInput | Prisma.TransactionWhereUniqueInput[]
-  delete?: Prisma.TransactionWhereUniqueInput | Prisma.TransactionWhereUniqueInput[]
-  connect?: Prisma.TransactionWhereUniqueInput | Prisma.TransactionWhereUniqueInput[]
-  update?: Prisma.TransactionUpdateWithWhereUniqueWithoutReceiverInput | Prisma.TransactionUpdateWithWhereUniqueWithoutReceiverInput[]
-  updateMany?: Prisma.TransactionUpdateManyWithWhereWithoutReceiverInput | Prisma.TransactionUpdateManyWithWhereWithoutReceiverInput[]
-  deleteMany?: Prisma.TransactionScalarWhereInput | Prisma.TransactionScalarWhereInput[]
-}
-
-export type TransactionUncheckedUpdateManyWithoutUserNestedInput = {
+export type TransactionUpdateManyWithoutUserNestedInput = {
   create?: Prisma.XOR<Prisma.TransactionCreateWithoutUserInput, Prisma.TransactionUncheckedCreateWithoutUserInput> | Prisma.TransactionCreateWithoutUserInput[] | Prisma.TransactionUncheckedCreateWithoutUserInput[]
   connectOrCreate?: Prisma.TransactionCreateOrConnectWithoutUserInput | Prisma.TransactionCreateOrConnectWithoutUserInput[]
   upsert?: Prisma.TransactionUpsertWithWhereUniqueWithoutUserInput | Prisma.TransactionUpsertWithWhereUniqueWithoutUserInput[]
@@ -548,20 +534,6 @@ export type TransactionUncheckedUpdateManyWithoutUserNestedInput = {
   connect?: Prisma.TransactionWhereUniqueInput | Prisma.TransactionWhereUniqueInput[]
   update?: Prisma.TransactionUpdateWithWhereUniqueWithoutUserInput | Prisma.TransactionUpdateWithWhereUniqueWithoutUserInput[]
   updateMany?: Prisma.TransactionUpdateManyWithWhereWithoutUserInput | Prisma.TransactionUpdateManyWithWhereWithoutUserInput[]
-  deleteMany?: Prisma.TransactionScalarWhereInput | Prisma.TransactionScalarWhereInput[]
-}
-
-export type TransactionUncheckedUpdateManyWithoutSenderNestedInput = {
-  create?: Prisma.XOR<Prisma.TransactionCreateWithoutSenderInput, Prisma.TransactionUncheckedCreateWithoutSenderInput> | Prisma.TransactionCreateWithoutSenderInput[] | Prisma.TransactionUncheckedCreateWithoutSenderInput[]
-  connectOrCreate?: Prisma.TransactionCreateOrConnectWithoutSenderInput | Prisma.TransactionCreateOrConnectWithoutSenderInput[]
-  upsert?: Prisma.TransactionUpsertWithWhereUniqueWithoutSenderInput | Prisma.TransactionUpsertWithWhereUniqueWithoutSenderInput[]
-  createMany?: Prisma.TransactionCreateManySenderInputEnvelope
-  set?: Prisma.TransactionWhereUniqueInput | Prisma.TransactionWhereUniqueInput[]
-  disconnect?: Prisma.TransactionWhereUniqueInput | Prisma.TransactionWhereUniqueInput[]
-  delete?: Prisma.TransactionWhereUniqueInput | Prisma.TransactionWhereUniqueInput[]
-  connect?: Prisma.TransactionWhereUniqueInput | Prisma.TransactionWhereUniqueInput[]
-  update?: Prisma.TransactionUpdateWithWhereUniqueWithoutSenderInput | Prisma.TransactionUpdateWithWhereUniqueWithoutSenderInput[]
-  updateMany?: Prisma.TransactionUpdateManyWithWhereWithoutSenderInput | Prisma.TransactionUpdateManyWithWhereWithoutSenderInput[]
   deleteMany?: Prisma.TransactionScalarWhereInput | Prisma.TransactionScalarWhereInput[]
 }
 
@@ -579,68 +551,32 @@ export type TransactionUncheckedUpdateManyWithoutReceiverNestedInput = {
   deleteMany?: Prisma.TransactionScalarWhereInput | Prisma.TransactionScalarWhereInput[]
 }
 
-export type TransactionCreateWithoutUserInput = {
-  id?: string
-  amount: number
-  type?: string
-  status?: string | null
-  stripe_session_id?: string | null
-  createdAt?: Date | string
-  sender?: Prisma.UserCreateNestedOneWithoutSentCoinsInput
-  receiver?: Prisma.UserCreateNestedOneWithoutReceivedCoinsInput
+export type TransactionUncheckedUpdateManyWithoutSenderNestedInput = {
+  create?: Prisma.XOR<Prisma.TransactionCreateWithoutSenderInput, Prisma.TransactionUncheckedCreateWithoutSenderInput> | Prisma.TransactionCreateWithoutSenderInput[] | Prisma.TransactionUncheckedCreateWithoutSenderInput[]
+  connectOrCreate?: Prisma.TransactionCreateOrConnectWithoutSenderInput | Prisma.TransactionCreateOrConnectWithoutSenderInput[]
+  upsert?: Prisma.TransactionUpsertWithWhereUniqueWithoutSenderInput | Prisma.TransactionUpsertWithWhereUniqueWithoutSenderInput[]
+  createMany?: Prisma.TransactionCreateManySenderInputEnvelope
+  set?: Prisma.TransactionWhereUniqueInput | Prisma.TransactionWhereUniqueInput[]
+  disconnect?: Prisma.TransactionWhereUniqueInput | Prisma.TransactionWhereUniqueInput[]
+  delete?: Prisma.TransactionWhereUniqueInput | Prisma.TransactionWhereUniqueInput[]
+  connect?: Prisma.TransactionWhereUniqueInput | Prisma.TransactionWhereUniqueInput[]
+  update?: Prisma.TransactionUpdateWithWhereUniqueWithoutSenderInput | Prisma.TransactionUpdateWithWhereUniqueWithoutSenderInput[]
+  updateMany?: Prisma.TransactionUpdateManyWithWhereWithoutSenderInput | Prisma.TransactionUpdateManyWithWhereWithoutSenderInput[]
+  deleteMany?: Prisma.TransactionScalarWhereInput | Prisma.TransactionScalarWhereInput[]
 }
 
-export type TransactionUncheckedCreateWithoutUserInput = {
-  id?: string
-  amount: number
-  type?: string
-  senderId?: string | null
-  receiverId?: string | null
-  status?: string | null
-  stripe_session_id?: string | null
-  createdAt?: Date | string
-}
-
-export type TransactionCreateOrConnectWithoutUserInput = {
-  where: Prisma.TransactionWhereUniqueInput
-  create: Prisma.XOR<Prisma.TransactionCreateWithoutUserInput, Prisma.TransactionUncheckedCreateWithoutUserInput>
-}
-
-export type TransactionCreateManyUserInputEnvelope = {
-  data: Prisma.TransactionCreateManyUserInput | Prisma.TransactionCreateManyUserInput[]
-  skipDuplicates?: boolean
-}
-
-export type TransactionCreateWithoutSenderInput = {
-  id?: string
-  amount: number
-  type?: string
-  status?: string | null
-  stripe_session_id?: string | null
-  createdAt?: Date | string
-  user?: Prisma.UserCreateNestedOneWithoutTransactionsInput
-  receiver?: Prisma.UserCreateNestedOneWithoutReceivedCoinsInput
-}
-
-export type TransactionUncheckedCreateWithoutSenderInput = {
-  id?: string
-  amount: number
-  userId?: string | null
-  type?: string
-  receiverId?: string | null
-  status?: string | null
-  stripe_session_id?: string | null
-  createdAt?: Date | string
-}
-
-export type TransactionCreateOrConnectWithoutSenderInput = {
-  where: Prisma.TransactionWhereUniqueInput
-  create: Prisma.XOR<Prisma.TransactionCreateWithoutSenderInput, Prisma.TransactionUncheckedCreateWithoutSenderInput>
-}
-
-export type TransactionCreateManySenderInputEnvelope = {
-  data: Prisma.TransactionCreateManySenderInput | Prisma.TransactionCreateManySenderInput[]
-  skipDuplicates?: boolean
+export type TransactionUncheckedUpdateManyWithoutUserNestedInput = {
+  create?: Prisma.XOR<Prisma.TransactionCreateWithoutUserInput, Prisma.TransactionUncheckedCreateWithoutUserInput> | Prisma.TransactionCreateWithoutUserInput[] | Prisma.TransactionUncheckedCreateWithoutUserInput[]
+  connectOrCreate?: Prisma.TransactionCreateOrConnectWithoutUserInput | Prisma.TransactionCreateOrConnectWithoutUserInput[]
+  upsert?: Prisma.TransactionUpsertWithWhereUniqueWithoutUserInput | Prisma.TransactionUpsertWithWhereUniqueWithoutUserInput[]
+  createMany?: Prisma.TransactionCreateManyUserInputEnvelope
+  set?: Prisma.TransactionWhereUniqueInput | Prisma.TransactionWhereUniqueInput[]
+  disconnect?: Prisma.TransactionWhereUniqueInput | Prisma.TransactionWhereUniqueInput[]
+  delete?: Prisma.TransactionWhereUniqueInput | Prisma.TransactionWhereUniqueInput[]
+  connect?: Prisma.TransactionWhereUniqueInput | Prisma.TransactionWhereUniqueInput[]
+  update?: Prisma.TransactionUpdateWithWhereUniqueWithoutUserInput | Prisma.TransactionUpdateWithWhereUniqueWithoutUserInput[]
+  updateMany?: Prisma.TransactionUpdateManyWithWhereWithoutUserInput | Prisma.TransactionUpdateManyWithWhereWithoutUserInput[]
+  deleteMany?: Prisma.TransactionScalarWhereInput | Prisma.TransactionScalarWhereInput[]
 }
 
 export type TransactionCreateWithoutReceiverInput = {
@@ -650,8 +586,8 @@ export type TransactionCreateWithoutReceiverInput = {
   status?: string | null
   stripe_session_id?: string | null
   createdAt?: Date | string
-  user?: Prisma.UserCreateNestedOneWithoutTransactionsInput
   sender?: Prisma.UserCreateNestedOneWithoutSentCoinsInput
+  user?: Prisma.UserCreateNestedOneWithoutTransactionsInput
 }
 
 export type TransactionUncheckedCreateWithoutReceiverInput = {
@@ -675,20 +611,84 @@ export type TransactionCreateManyReceiverInputEnvelope = {
   skipDuplicates?: boolean
 }
 
-export type TransactionUpsertWithWhereUniqueWithoutUserInput = {
+export type TransactionCreateWithoutSenderInput = {
+  id?: string
+  amount: number
+  type?: string
+  status?: string | null
+  stripe_session_id?: string | null
+  createdAt?: Date | string
+  receiver?: Prisma.UserCreateNestedOneWithoutReceivedCoinsInput
+  user?: Prisma.UserCreateNestedOneWithoutTransactionsInput
+}
+
+export type TransactionUncheckedCreateWithoutSenderInput = {
+  id?: string
+  amount: number
+  userId?: string | null
+  type?: string
+  receiverId?: string | null
+  status?: string | null
+  stripe_session_id?: string | null
+  createdAt?: Date | string
+}
+
+export type TransactionCreateOrConnectWithoutSenderInput = {
   where: Prisma.TransactionWhereUniqueInput
-  update: Prisma.XOR<Prisma.TransactionUpdateWithoutUserInput, Prisma.TransactionUncheckedUpdateWithoutUserInput>
+  create: Prisma.XOR<Prisma.TransactionCreateWithoutSenderInput, Prisma.TransactionUncheckedCreateWithoutSenderInput>
+}
+
+export type TransactionCreateManySenderInputEnvelope = {
+  data: Prisma.TransactionCreateManySenderInput | Prisma.TransactionCreateManySenderInput[]
+  skipDuplicates?: boolean
+}
+
+export type TransactionCreateWithoutUserInput = {
+  id?: string
+  amount: number
+  type?: string
+  status?: string | null
+  stripe_session_id?: string | null
+  createdAt?: Date | string
+  receiver?: Prisma.UserCreateNestedOneWithoutReceivedCoinsInput
+  sender?: Prisma.UserCreateNestedOneWithoutSentCoinsInput
+}
+
+export type TransactionUncheckedCreateWithoutUserInput = {
+  id?: string
+  amount: number
+  type?: string
+  senderId?: string | null
+  receiverId?: string | null
+  status?: string | null
+  stripe_session_id?: string | null
+  createdAt?: Date | string
+}
+
+export type TransactionCreateOrConnectWithoutUserInput = {
+  where: Prisma.TransactionWhereUniqueInput
   create: Prisma.XOR<Prisma.TransactionCreateWithoutUserInput, Prisma.TransactionUncheckedCreateWithoutUserInput>
 }
 
-export type TransactionUpdateWithWhereUniqueWithoutUserInput = {
-  where: Prisma.TransactionWhereUniqueInput
-  data: Prisma.XOR<Prisma.TransactionUpdateWithoutUserInput, Prisma.TransactionUncheckedUpdateWithoutUserInput>
+export type TransactionCreateManyUserInputEnvelope = {
+  data: Prisma.TransactionCreateManyUserInput | Prisma.TransactionCreateManyUserInput[]
+  skipDuplicates?: boolean
 }
 
-export type TransactionUpdateManyWithWhereWithoutUserInput = {
+export type TransactionUpsertWithWhereUniqueWithoutReceiverInput = {
+  where: Prisma.TransactionWhereUniqueInput
+  update: Prisma.XOR<Prisma.TransactionUpdateWithoutReceiverInput, Prisma.TransactionUncheckedUpdateWithoutReceiverInput>
+  create: Prisma.XOR<Prisma.TransactionCreateWithoutReceiverInput, Prisma.TransactionUncheckedCreateWithoutReceiverInput>
+}
+
+export type TransactionUpdateWithWhereUniqueWithoutReceiverInput = {
+  where: Prisma.TransactionWhereUniqueInput
+  data: Prisma.XOR<Prisma.TransactionUpdateWithoutReceiverInput, Prisma.TransactionUncheckedUpdateWithoutReceiverInput>
+}
+
+export type TransactionUpdateManyWithWhereWithoutReceiverInput = {
   where: Prisma.TransactionScalarWhereInput
-  data: Prisma.XOR<Prisma.TransactionUpdateManyMutationInput, Prisma.TransactionUncheckedUpdateManyWithoutUserInput>
+  data: Prisma.XOR<Prisma.TransactionUpdateManyMutationInput, Prisma.TransactionUncheckedUpdateManyWithoutReceiverInput>
 }
 
 export type TransactionScalarWhereInput = {
@@ -722,28 +722,28 @@ export type TransactionUpdateManyWithWhereWithoutSenderInput = {
   data: Prisma.XOR<Prisma.TransactionUpdateManyMutationInput, Prisma.TransactionUncheckedUpdateManyWithoutSenderInput>
 }
 
-export type TransactionUpsertWithWhereUniqueWithoutReceiverInput = {
+export type TransactionUpsertWithWhereUniqueWithoutUserInput = {
   where: Prisma.TransactionWhereUniqueInput
-  update: Prisma.XOR<Prisma.TransactionUpdateWithoutReceiverInput, Prisma.TransactionUncheckedUpdateWithoutReceiverInput>
-  create: Prisma.XOR<Prisma.TransactionCreateWithoutReceiverInput, Prisma.TransactionUncheckedCreateWithoutReceiverInput>
+  update: Prisma.XOR<Prisma.TransactionUpdateWithoutUserInput, Prisma.TransactionUncheckedUpdateWithoutUserInput>
+  create: Prisma.XOR<Prisma.TransactionCreateWithoutUserInput, Prisma.TransactionUncheckedCreateWithoutUserInput>
 }
 
-export type TransactionUpdateWithWhereUniqueWithoutReceiverInput = {
+export type TransactionUpdateWithWhereUniqueWithoutUserInput = {
   where: Prisma.TransactionWhereUniqueInput
-  data: Prisma.XOR<Prisma.TransactionUpdateWithoutReceiverInput, Prisma.TransactionUncheckedUpdateWithoutReceiverInput>
+  data: Prisma.XOR<Prisma.TransactionUpdateWithoutUserInput, Prisma.TransactionUncheckedUpdateWithoutUserInput>
 }
 
-export type TransactionUpdateManyWithWhereWithoutReceiverInput = {
+export type TransactionUpdateManyWithWhereWithoutUserInput = {
   where: Prisma.TransactionScalarWhereInput
-  data: Prisma.XOR<Prisma.TransactionUpdateManyMutationInput, Prisma.TransactionUncheckedUpdateManyWithoutReceiverInput>
+  data: Prisma.XOR<Prisma.TransactionUpdateManyMutationInput, Prisma.TransactionUncheckedUpdateManyWithoutUserInput>
 }
 
-export type TransactionCreateManyUserInput = {
+export type TransactionCreateManyReceiverInput = {
   id?: string
   amount: number
+  userId?: string | null
   type?: string
   senderId?: string | null
-  receiverId?: string | null
   status?: string | null
   stripe_session_id?: string | null
   createdAt?: Date | string
@@ -760,81 +760,15 @@ export type TransactionCreateManySenderInput = {
   createdAt?: Date | string
 }
 
-export type TransactionCreateManyReceiverInput = {
+export type TransactionCreateManyUserInput = {
   id?: string
   amount: number
-  userId?: string | null
   type?: string
   senderId?: string | null
+  receiverId?: string | null
   status?: string | null
   stripe_session_id?: string | null
   createdAt?: Date | string
-}
-
-export type TransactionUpdateWithoutUserInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  amount?: Prisma.IntFieldUpdateOperationsInput | number
-  type?: Prisma.StringFieldUpdateOperationsInput | string
-  status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  stripe_session_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  sender?: Prisma.UserUpdateOneWithoutSentCoinsNestedInput
-  receiver?: Prisma.UserUpdateOneWithoutReceivedCoinsNestedInput
-}
-
-export type TransactionUncheckedUpdateWithoutUserInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  amount?: Prisma.IntFieldUpdateOperationsInput | number
-  type?: Prisma.StringFieldUpdateOperationsInput | string
-  senderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  receiverId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  stripe_session_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-}
-
-export type TransactionUncheckedUpdateManyWithoutUserInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  amount?: Prisma.IntFieldUpdateOperationsInput | number
-  type?: Prisma.StringFieldUpdateOperationsInput | string
-  senderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  receiverId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  stripe_session_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-}
-
-export type TransactionUpdateWithoutSenderInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  amount?: Prisma.IntFieldUpdateOperationsInput | number
-  type?: Prisma.StringFieldUpdateOperationsInput | string
-  status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  stripe_session_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  user?: Prisma.UserUpdateOneWithoutTransactionsNestedInput
-  receiver?: Prisma.UserUpdateOneWithoutReceivedCoinsNestedInput
-}
-
-export type TransactionUncheckedUpdateWithoutSenderInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  amount?: Prisma.IntFieldUpdateOperationsInput | number
-  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  type?: Prisma.StringFieldUpdateOperationsInput | string
-  receiverId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  stripe_session_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-}
-
-export type TransactionUncheckedUpdateManyWithoutSenderInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  amount?: Prisma.IntFieldUpdateOperationsInput | number
-  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  type?: Prisma.StringFieldUpdateOperationsInput | string
-  receiverId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  stripe_session_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type TransactionUpdateWithoutReceiverInput = {
@@ -844,8 +778,8 @@ export type TransactionUpdateWithoutReceiverInput = {
   status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stripe_session_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  user?: Prisma.UserUpdateOneWithoutTransactionsNestedInput
   sender?: Prisma.UserUpdateOneWithoutSentCoinsNestedInput
+  user?: Prisma.UserUpdateOneWithoutTransactionsNestedInput
 }
 
 export type TransactionUncheckedUpdateWithoutReceiverInput = {
@@ -870,6 +804,72 @@ export type TransactionUncheckedUpdateManyWithoutReceiverInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
+export type TransactionUpdateWithoutSenderInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  amount?: Prisma.IntFieldUpdateOperationsInput | number
+  type?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripe_session_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  receiver?: Prisma.UserUpdateOneWithoutReceivedCoinsNestedInput
+  user?: Prisma.UserUpdateOneWithoutTransactionsNestedInput
+}
+
+export type TransactionUncheckedUpdateWithoutSenderInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  amount?: Prisma.IntFieldUpdateOperationsInput | number
+  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  type?: Prisma.StringFieldUpdateOperationsInput | string
+  receiverId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripe_session_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type TransactionUncheckedUpdateManyWithoutSenderInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  amount?: Prisma.IntFieldUpdateOperationsInput | number
+  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  type?: Prisma.StringFieldUpdateOperationsInput | string
+  receiverId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripe_session_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type TransactionUpdateWithoutUserInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  amount?: Prisma.IntFieldUpdateOperationsInput | number
+  type?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripe_session_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  receiver?: Prisma.UserUpdateOneWithoutReceivedCoinsNestedInput
+  sender?: Prisma.UserUpdateOneWithoutSentCoinsNestedInput
+}
+
+export type TransactionUncheckedUpdateWithoutUserInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  amount?: Prisma.IntFieldUpdateOperationsInput | number
+  type?: Prisma.StringFieldUpdateOperationsInput | string
+  senderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiverId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripe_session_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type TransactionUncheckedUpdateManyWithoutUserInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  amount?: Prisma.IntFieldUpdateOperationsInput | number
+  type?: Prisma.StringFieldUpdateOperationsInput | string
+  senderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiverId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripe_session_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
 
 
 export type TransactionSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -882,9 +882,9 @@ export type TransactionSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   status?: boolean
   stripe_session_id?: boolean
   createdAt?: boolean
-  user?: boolean | Prisma.Transaction$userArgs<ExtArgs>
-  sender?: boolean | Prisma.Transaction$senderArgs<ExtArgs>
   receiver?: boolean | Prisma.Transaction$receiverArgs<ExtArgs>
+  sender?: boolean | Prisma.Transaction$senderArgs<ExtArgs>
+  user?: boolean | Prisma.Transaction$userArgs<ExtArgs>
 }, ExtArgs["result"]["transaction"]>
 
 export type TransactionSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -897,9 +897,9 @@ export type TransactionSelectCreateManyAndReturn<ExtArgs extends runtime.Types.E
   status?: boolean
   stripe_session_id?: boolean
   createdAt?: boolean
-  user?: boolean | Prisma.Transaction$userArgs<ExtArgs>
-  sender?: boolean | Prisma.Transaction$senderArgs<ExtArgs>
   receiver?: boolean | Prisma.Transaction$receiverArgs<ExtArgs>
+  sender?: boolean | Prisma.Transaction$senderArgs<ExtArgs>
+  user?: boolean | Prisma.Transaction$userArgs<ExtArgs>
 }, ExtArgs["result"]["transaction"]>
 
 export type TransactionSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -912,9 +912,9 @@ export type TransactionSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.E
   status?: boolean
   stripe_session_id?: boolean
   createdAt?: boolean
-  user?: boolean | Prisma.Transaction$userArgs<ExtArgs>
-  sender?: boolean | Prisma.Transaction$senderArgs<ExtArgs>
   receiver?: boolean | Prisma.Transaction$receiverArgs<ExtArgs>
+  sender?: boolean | Prisma.Transaction$senderArgs<ExtArgs>
+  user?: boolean | Prisma.Transaction$userArgs<ExtArgs>
 }, ExtArgs["result"]["transaction"]>
 
 export type TransactionSelectScalar = {
@@ -931,27 +931,27 @@ export type TransactionSelectScalar = {
 
 export type TransactionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "amount" | "userId" | "type" | "senderId" | "receiverId" | "status" | "stripe_session_id" | "createdAt", ExtArgs["result"]["transaction"]>
 export type TransactionInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  user?: boolean | Prisma.Transaction$userArgs<ExtArgs>
-  sender?: boolean | Prisma.Transaction$senderArgs<ExtArgs>
   receiver?: boolean | Prisma.Transaction$receiverArgs<ExtArgs>
+  sender?: boolean | Prisma.Transaction$senderArgs<ExtArgs>
+  user?: boolean | Prisma.Transaction$userArgs<ExtArgs>
 }
 export type TransactionIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  user?: boolean | Prisma.Transaction$userArgs<ExtArgs>
-  sender?: boolean | Prisma.Transaction$senderArgs<ExtArgs>
   receiver?: boolean | Prisma.Transaction$receiverArgs<ExtArgs>
+  sender?: boolean | Prisma.Transaction$senderArgs<ExtArgs>
+  user?: boolean | Prisma.Transaction$userArgs<ExtArgs>
 }
 export type TransactionIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  user?: boolean | Prisma.Transaction$userArgs<ExtArgs>
-  sender?: boolean | Prisma.Transaction$senderArgs<ExtArgs>
   receiver?: boolean | Prisma.Transaction$receiverArgs<ExtArgs>
+  sender?: boolean | Prisma.Transaction$senderArgs<ExtArgs>
+  user?: boolean | Prisma.Transaction$userArgs<ExtArgs>
 }
 
 export type $TransactionPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Transaction"
   objects: {
-    user: Prisma.$UserPayload<ExtArgs> | null
-    sender: Prisma.$UserPayload<ExtArgs> | null
     receiver: Prisma.$UserPayload<ExtArgs> | null
+    sender: Prisma.$UserPayload<ExtArgs> | null
+    user: Prisma.$UserPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1357,9 +1357,9 @@ readonly fields: TransactionFieldRefs;
  */
 export interface Prisma__TransactionClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  user<T extends Prisma.Transaction$userArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Transaction$userArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-  sender<T extends Prisma.Transaction$senderArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Transaction$senderArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   receiver<T extends Prisma.Transaction$receiverArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Transaction$receiverArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  sender<T extends Prisma.Transaction$senderArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Transaction$senderArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  user<T extends Prisma.Transaction$userArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Transaction$userArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1794,9 +1794,9 @@ export type TransactionDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.I
 }
 
 /**
- * Transaction.user
+ * Transaction.receiver
  */
-export type Transaction$userArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type Transaction$receiverArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
    * Select specific fields to fetch from the User
    */
@@ -1832,9 +1832,9 @@ export type Transaction$senderArgs<ExtArgs extends runtime.Types.Extensions.Inte
 }
 
 /**
- * Transaction.receiver
+ * Transaction.user
  */
-export type Transaction$receiverArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type Transaction$userArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
    * Select specific fields to fetch from the User
    */

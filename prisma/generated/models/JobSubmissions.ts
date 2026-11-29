@@ -190,8 +190,8 @@ export type JobSubmissionsWhereInput = {
   credential?: Prisma.StringFilter<"JobSubmissions"> | string
   createdAt?: Prisma.DateTimeFilter<"JobSubmissions"> | Date | string
   status?: Prisma.StringFilter<"JobSubmissions"> | string
-  job?: Prisma.XOR<Prisma.JobScalarRelationFilter, Prisma.JobWhereInput>
   employee?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  job?: Prisma.XOR<Prisma.JobScalarRelationFilter, Prisma.JobWhereInput>
 }
 
 export type JobSubmissionsOrderByWithRelationInput = {
@@ -201,8 +201,8 @@ export type JobSubmissionsOrderByWithRelationInput = {
   credential?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   status?: Prisma.SortOrder
-  job?: Prisma.JobOrderByWithRelationInput
   employee?: Prisma.UserOrderByWithRelationInput
+  job?: Prisma.JobOrderByWithRelationInput
 }
 
 export type JobSubmissionsWhereUniqueInput = Prisma.AtLeast<{
@@ -215,8 +215,8 @@ export type JobSubmissionsWhereUniqueInput = Prisma.AtLeast<{
   credential?: Prisma.StringFilter<"JobSubmissions"> | string
   createdAt?: Prisma.DateTimeFilter<"JobSubmissions"> | Date | string
   status?: Prisma.StringFilter<"JobSubmissions"> | string
-  job?: Prisma.XOR<Prisma.JobScalarRelationFilter, Prisma.JobWhereInput>
   employee?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  job?: Prisma.XOR<Prisma.JobScalarRelationFilter, Prisma.JobWhereInput>
 }, "id">
 
 export type JobSubmissionsOrderByWithAggregationInput = {
@@ -248,8 +248,8 @@ export type JobSubmissionsCreateInput = {
   credential: string
   createdAt?: Date | string
   status?: string
-  job: Prisma.JobCreateNestedOneWithoutSubmissionsInput
   employee: Prisma.UserCreateNestedOneWithoutJobSubmissionsInput
+  job: Prisma.JobCreateNestedOneWithoutSubmissionsInput
 }
 
 export type JobSubmissionsUncheckedCreateInput = {
@@ -266,8 +266,8 @@ export type JobSubmissionsUpdateInput = {
   credential?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
-  job?: Prisma.JobUpdateOneRequiredWithoutSubmissionsNestedInput
   employee?: Prisma.UserUpdateOneRequiredWithoutJobSubmissionsNestedInput
+  job?: Prisma.JobUpdateOneRequiredWithoutSubmissionsNestedInput
 }
 
 export type JobSubmissionsUncheckedUpdateInput = {
@@ -594,8 +594,8 @@ export type JobSubmissionsSelect<ExtArgs extends runtime.Types.Extensions.Intern
   credential?: boolean
   createdAt?: boolean
   status?: boolean
-  job?: boolean | Prisma.JobDefaultArgs<ExtArgs>
   employee?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  job?: boolean | Prisma.JobDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["jobSubmissions"]>
 
 export type JobSubmissionsSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -605,8 +605,8 @@ export type JobSubmissionsSelectCreateManyAndReturn<ExtArgs extends runtime.Type
   credential?: boolean
   createdAt?: boolean
   status?: boolean
-  job?: boolean | Prisma.JobDefaultArgs<ExtArgs>
   employee?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  job?: boolean | Prisma.JobDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["jobSubmissions"]>
 
 export type JobSubmissionsSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -616,8 +616,8 @@ export type JobSubmissionsSelectUpdateManyAndReturn<ExtArgs extends runtime.Type
   credential?: boolean
   createdAt?: boolean
   status?: boolean
-  job?: boolean | Prisma.JobDefaultArgs<ExtArgs>
   employee?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  job?: boolean | Prisma.JobDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["jobSubmissions"]>
 
 export type JobSubmissionsSelectScalar = {
@@ -631,23 +631,23 @@ export type JobSubmissionsSelectScalar = {
 
 export type JobSubmissionsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "jobId" | "employeeId" | "credential" | "createdAt" | "status", ExtArgs["result"]["jobSubmissions"]>
 export type JobSubmissionsInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  job?: boolean | Prisma.JobDefaultArgs<ExtArgs>
   employee?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  job?: boolean | Prisma.JobDefaultArgs<ExtArgs>
 }
 export type JobSubmissionsIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  job?: boolean | Prisma.JobDefaultArgs<ExtArgs>
   employee?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  job?: boolean | Prisma.JobDefaultArgs<ExtArgs>
 }
 export type JobSubmissionsIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  job?: boolean | Prisma.JobDefaultArgs<ExtArgs>
   employee?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  job?: boolean | Prisma.JobDefaultArgs<ExtArgs>
 }
 
 export type $JobSubmissionsPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "JobSubmissions"
   objects: {
-    job: Prisma.$JobPayload<ExtArgs>
     employee: Prisma.$UserPayload<ExtArgs>
+    job: Prisma.$JobPayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1050,8 +1050,8 @@ readonly fields: JobSubmissionsFieldRefs;
  */
 export interface Prisma__JobSubmissionsClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  job<T extends Prisma.JobDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.JobDefaultArgs<ExtArgs>>): Prisma.Prisma__JobClient<runtime.Types.Result.GetResult<Prisma.$JobPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   employee<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  job<T extends Prisma.JobDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.JobDefaultArgs<ExtArgs>>): Prisma.Prisma__JobClient<runtime.Types.Result.GetResult<Prisma.$JobPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.

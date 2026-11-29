@@ -249,13 +249,13 @@ export type UserWhereInput = {
   coins?: Prisma.IntFilter<"User"> | number
   stripe_account_id?: Prisma.StringNullableFilter<"User"> | string | null
   accounts?: Prisma.AccountListRelationFilter
-  sessions?: Prisma.SessionListRelationFilter
   jobs?: Prisma.JobListRelationFilter
-  jobsAsEmployee?: Prisma.JobListRelationFilter
-  transactions?: Prisma.TransactionListRelationFilter
-  sentCoins?: Prisma.TransactionListRelationFilter
-  receivedCoins?: Prisma.TransactionListRelationFilter
   jobSubmissions?: Prisma.JobSubmissionsListRelationFilter
+  sessions?: Prisma.SessionListRelationFilter
+  receivedCoins?: Prisma.TransactionListRelationFilter
+  sentCoins?: Prisma.TransactionListRelationFilter
+  transactions?: Prisma.TransactionListRelationFilter
+  jobsAsEmployee?: Prisma.JobListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -269,13 +269,13 @@ export type UserOrderByWithRelationInput = {
   coins?: Prisma.SortOrder
   stripe_account_id?: Prisma.SortOrderInput | Prisma.SortOrder
   accounts?: Prisma.AccountOrderByRelationAggregateInput
-  sessions?: Prisma.SessionOrderByRelationAggregateInput
   jobs?: Prisma.JobOrderByRelationAggregateInput
-  jobsAsEmployee?: Prisma.JobOrderByRelationAggregateInput
-  transactions?: Prisma.TransactionOrderByRelationAggregateInput
-  sentCoins?: Prisma.TransactionOrderByRelationAggregateInput
-  receivedCoins?: Prisma.TransactionOrderByRelationAggregateInput
   jobSubmissions?: Prisma.JobSubmissionsOrderByRelationAggregateInput
+  sessions?: Prisma.SessionOrderByRelationAggregateInput
+  receivedCoins?: Prisma.TransactionOrderByRelationAggregateInput
+  sentCoins?: Prisma.TransactionOrderByRelationAggregateInput
+  transactions?: Prisma.TransactionOrderByRelationAggregateInput
+  jobsAsEmployee?: Prisma.JobOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -292,13 +292,13 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   role?: Prisma.StringFilter<"User"> | string
   coins?: Prisma.IntFilter<"User"> | number
   accounts?: Prisma.AccountListRelationFilter
-  sessions?: Prisma.SessionListRelationFilter
   jobs?: Prisma.JobListRelationFilter
-  jobsAsEmployee?: Prisma.JobListRelationFilter
-  transactions?: Prisma.TransactionListRelationFilter
-  sentCoins?: Prisma.TransactionListRelationFilter
-  receivedCoins?: Prisma.TransactionListRelationFilter
   jobSubmissions?: Prisma.JobSubmissionsListRelationFilter
+  sessions?: Prisma.SessionListRelationFilter
+  receivedCoins?: Prisma.TransactionListRelationFilter
+  sentCoins?: Prisma.TransactionListRelationFilter
+  transactions?: Prisma.TransactionListRelationFilter
+  jobsAsEmployee?: Prisma.JobListRelationFilter
 }, "id" | "email" | "stripe_account_id">
 
 export type UserOrderByWithAggregationInput = {
@@ -344,13 +344,13 @@ export type UserCreateInput = {
   coins?: number
   stripe_account_id?: string | null
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
-  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
   jobs?: Prisma.JobCreateNestedManyWithoutEmployerInput
-  jobsAsEmployee?: Prisma.JobCreateNestedManyWithoutEmployeesInput
-  transactions?: Prisma.TransactionCreateNestedManyWithoutUserInput
-  sentCoins?: Prisma.TransactionCreateNestedManyWithoutSenderInput
-  receivedCoins?: Prisma.TransactionCreateNestedManyWithoutReceiverInput
   jobSubmissions?: Prisma.JobSubmissionsCreateNestedManyWithoutEmployeeInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  receivedCoins?: Prisma.TransactionCreateNestedManyWithoutReceiverInput
+  sentCoins?: Prisma.TransactionCreateNestedManyWithoutSenderInput
+  transactions?: Prisma.TransactionCreateNestedManyWithoutUserInput
+  jobsAsEmployee?: Prisma.JobCreateNestedManyWithoutEmployeesInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -364,13 +364,13 @@ export type UserUncheckedCreateInput = {
   coins?: number
   stripe_account_id?: string | null
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
-  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   jobs?: Prisma.JobUncheckedCreateNestedManyWithoutEmployerInput
-  jobsAsEmployee?: Prisma.JobUncheckedCreateNestedManyWithoutEmployeesInput
-  transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutUserInput
-  sentCoins?: Prisma.TransactionUncheckedCreateNestedManyWithoutSenderInput
-  receivedCoins?: Prisma.TransactionUncheckedCreateNestedManyWithoutReceiverInput
   jobSubmissions?: Prisma.JobSubmissionsUncheckedCreateNestedManyWithoutEmployeeInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  receivedCoins?: Prisma.TransactionUncheckedCreateNestedManyWithoutReceiverInput
+  sentCoins?: Prisma.TransactionUncheckedCreateNestedManyWithoutSenderInput
+  transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutUserInput
+  jobsAsEmployee?: Prisma.JobUncheckedCreateNestedManyWithoutEmployeesInput
 }
 
 export type UserUpdateInput = {
@@ -384,13 +384,13 @@ export type UserUpdateInput = {
   coins?: Prisma.IntFieldUpdateOperationsInput | number
   stripe_account_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
-  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
   jobs?: Prisma.JobUpdateManyWithoutEmployerNestedInput
-  jobsAsEmployee?: Prisma.JobUpdateManyWithoutEmployeesNestedInput
-  transactions?: Prisma.TransactionUpdateManyWithoutUserNestedInput
-  sentCoins?: Prisma.TransactionUpdateManyWithoutSenderNestedInput
-  receivedCoins?: Prisma.TransactionUpdateManyWithoutReceiverNestedInput
   jobSubmissions?: Prisma.JobSubmissionsUpdateManyWithoutEmployeeNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  receivedCoins?: Prisma.TransactionUpdateManyWithoutReceiverNestedInput
+  sentCoins?: Prisma.TransactionUpdateManyWithoutSenderNestedInput
+  transactions?: Prisma.TransactionUpdateManyWithoutUserNestedInput
+  jobsAsEmployee?: Prisma.JobUpdateManyWithoutEmployeesNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -404,13 +404,13 @@ export type UserUncheckedUpdateInput = {
   coins?: Prisma.IntFieldUpdateOperationsInput | number
   stripe_account_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
-  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   jobs?: Prisma.JobUncheckedUpdateManyWithoutEmployerNestedInput
-  jobsAsEmployee?: Prisma.JobUncheckedUpdateManyWithoutEmployeesNestedInput
-  transactions?: Prisma.TransactionUncheckedUpdateManyWithoutUserNestedInput
-  sentCoins?: Prisma.TransactionUncheckedUpdateManyWithoutSenderNestedInput
-  receivedCoins?: Prisma.TransactionUncheckedUpdateManyWithoutReceiverNestedInput
   jobSubmissions?: Prisma.JobSubmissionsUncheckedUpdateManyWithoutEmployeeNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  receivedCoins?: Prisma.TransactionUncheckedUpdateManyWithoutReceiverNestedInput
+  sentCoins?: Prisma.TransactionUncheckedUpdateManyWithoutSenderNestedInput
+  transactions?: Prisma.TransactionUncheckedUpdateManyWithoutUserNestedInput
+  jobsAsEmployee?: Prisma.JobUncheckedUpdateManyWithoutEmployeesNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -613,9 +613,9 @@ export type UserUncheckedUpdateManyWithoutJobsAsEmployeeNestedInput = {
   deleteMany?: Prisma.UserScalarWhereInput | Prisma.UserScalarWhereInput[]
 }
 
-export type UserCreateNestedOneWithoutTransactionsInput = {
-  create?: Prisma.XOR<Prisma.UserCreateWithoutTransactionsInput, Prisma.UserUncheckedCreateWithoutTransactionsInput>
-  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTransactionsInput
+export type UserCreateNestedOneWithoutReceivedCoinsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutReceivedCoinsInput, Prisma.UserUncheckedCreateWithoutReceivedCoinsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutReceivedCoinsInput
   connect?: Prisma.UserWhereUniqueInput
 }
 
@@ -625,20 +625,20 @@ export type UserCreateNestedOneWithoutSentCoinsInput = {
   connect?: Prisma.UserWhereUniqueInput
 }
 
-export type UserCreateNestedOneWithoutReceivedCoinsInput = {
-  create?: Prisma.XOR<Prisma.UserCreateWithoutReceivedCoinsInput, Prisma.UserUncheckedCreateWithoutReceivedCoinsInput>
-  connectOrCreate?: Prisma.UserCreateOrConnectWithoutReceivedCoinsInput
+export type UserCreateNestedOneWithoutTransactionsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutTransactionsInput, Prisma.UserUncheckedCreateWithoutTransactionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTransactionsInput
   connect?: Prisma.UserWhereUniqueInput
 }
 
-export type UserUpdateOneWithoutTransactionsNestedInput = {
-  create?: Prisma.XOR<Prisma.UserCreateWithoutTransactionsInput, Prisma.UserUncheckedCreateWithoutTransactionsInput>
-  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTransactionsInput
-  upsert?: Prisma.UserUpsertWithoutTransactionsInput
+export type UserUpdateOneWithoutReceivedCoinsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutReceivedCoinsInput, Prisma.UserUncheckedCreateWithoutReceivedCoinsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutReceivedCoinsInput
+  upsert?: Prisma.UserUpsertWithoutReceivedCoinsInput
   disconnect?: Prisma.UserWhereInput | boolean
   delete?: Prisma.UserWhereInput | boolean
   connect?: Prisma.UserWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutTransactionsInput, Prisma.UserUpdateWithoutTransactionsInput>, Prisma.UserUncheckedUpdateWithoutTransactionsInput>
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutReceivedCoinsInput, Prisma.UserUpdateWithoutReceivedCoinsInput>, Prisma.UserUncheckedUpdateWithoutReceivedCoinsInput>
 }
 
 export type UserUpdateOneWithoutSentCoinsNestedInput = {
@@ -651,14 +651,14 @@ export type UserUpdateOneWithoutSentCoinsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutSentCoinsInput, Prisma.UserUpdateWithoutSentCoinsInput>, Prisma.UserUncheckedUpdateWithoutSentCoinsInput>
 }
 
-export type UserUpdateOneWithoutReceivedCoinsNestedInput = {
-  create?: Prisma.XOR<Prisma.UserCreateWithoutReceivedCoinsInput, Prisma.UserUncheckedCreateWithoutReceivedCoinsInput>
-  connectOrCreate?: Prisma.UserCreateOrConnectWithoutReceivedCoinsInput
-  upsert?: Prisma.UserUpsertWithoutReceivedCoinsInput
+export type UserUpdateOneWithoutTransactionsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutTransactionsInput, Prisma.UserUncheckedCreateWithoutTransactionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTransactionsInput
+  upsert?: Prisma.UserUpsertWithoutTransactionsInput
   disconnect?: Prisma.UserWhereInput | boolean
   delete?: Prisma.UserWhereInput | boolean
   connect?: Prisma.UserWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutReceivedCoinsInput, Prisma.UserUpdateWithoutReceivedCoinsInput>, Prisma.UserUncheckedUpdateWithoutReceivedCoinsInput>
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutTransactionsInput, Prisma.UserUpdateWithoutTransactionsInput>, Prisma.UserUncheckedUpdateWithoutTransactionsInput>
 }
 
 export type UserCreateNestedOneWithoutJobSubmissionsInput = {
@@ -685,13 +685,13 @@ export type UserCreateWithoutAccountsInput = {
   role?: string
   coins?: number
   stripe_account_id?: string | null
-  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
   jobs?: Prisma.JobCreateNestedManyWithoutEmployerInput
-  jobsAsEmployee?: Prisma.JobCreateNestedManyWithoutEmployeesInput
-  transactions?: Prisma.TransactionCreateNestedManyWithoutUserInput
-  sentCoins?: Prisma.TransactionCreateNestedManyWithoutSenderInput
-  receivedCoins?: Prisma.TransactionCreateNestedManyWithoutReceiverInput
   jobSubmissions?: Prisma.JobSubmissionsCreateNestedManyWithoutEmployeeInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  receivedCoins?: Prisma.TransactionCreateNestedManyWithoutReceiverInput
+  sentCoins?: Prisma.TransactionCreateNestedManyWithoutSenderInput
+  transactions?: Prisma.TransactionCreateNestedManyWithoutUserInput
+  jobsAsEmployee?: Prisma.JobCreateNestedManyWithoutEmployeesInput
 }
 
 export type UserUncheckedCreateWithoutAccountsInput = {
@@ -704,13 +704,13 @@ export type UserUncheckedCreateWithoutAccountsInput = {
   role?: string
   coins?: number
   stripe_account_id?: string | null
-  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   jobs?: Prisma.JobUncheckedCreateNestedManyWithoutEmployerInput
-  jobsAsEmployee?: Prisma.JobUncheckedCreateNestedManyWithoutEmployeesInput
-  transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutUserInput
-  sentCoins?: Prisma.TransactionUncheckedCreateNestedManyWithoutSenderInput
-  receivedCoins?: Prisma.TransactionUncheckedCreateNestedManyWithoutReceiverInput
   jobSubmissions?: Prisma.JobSubmissionsUncheckedCreateNestedManyWithoutEmployeeInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  receivedCoins?: Prisma.TransactionUncheckedCreateNestedManyWithoutReceiverInput
+  sentCoins?: Prisma.TransactionUncheckedCreateNestedManyWithoutSenderInput
+  transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutUserInput
+  jobsAsEmployee?: Prisma.JobUncheckedCreateNestedManyWithoutEmployeesInput
 }
 
 export type UserCreateOrConnectWithoutAccountsInput = {
@@ -739,13 +739,13 @@ export type UserUpdateWithoutAccountsInput = {
   role?: Prisma.StringFieldUpdateOperationsInput | string
   coins?: Prisma.IntFieldUpdateOperationsInput | number
   stripe_account_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
   jobs?: Prisma.JobUpdateManyWithoutEmployerNestedInput
-  jobsAsEmployee?: Prisma.JobUpdateManyWithoutEmployeesNestedInput
-  transactions?: Prisma.TransactionUpdateManyWithoutUserNestedInput
-  sentCoins?: Prisma.TransactionUpdateManyWithoutSenderNestedInput
-  receivedCoins?: Prisma.TransactionUpdateManyWithoutReceiverNestedInput
   jobSubmissions?: Prisma.JobSubmissionsUpdateManyWithoutEmployeeNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  receivedCoins?: Prisma.TransactionUpdateManyWithoutReceiverNestedInput
+  sentCoins?: Prisma.TransactionUpdateManyWithoutSenderNestedInput
+  transactions?: Prisma.TransactionUpdateManyWithoutUserNestedInput
+  jobsAsEmployee?: Prisma.JobUpdateManyWithoutEmployeesNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAccountsInput = {
@@ -758,13 +758,13 @@ export type UserUncheckedUpdateWithoutAccountsInput = {
   role?: Prisma.StringFieldUpdateOperationsInput | string
   coins?: Prisma.IntFieldUpdateOperationsInput | number
   stripe_account_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   jobs?: Prisma.JobUncheckedUpdateManyWithoutEmployerNestedInput
-  jobsAsEmployee?: Prisma.JobUncheckedUpdateManyWithoutEmployeesNestedInput
-  transactions?: Prisma.TransactionUncheckedUpdateManyWithoutUserNestedInput
-  sentCoins?: Prisma.TransactionUncheckedUpdateManyWithoutSenderNestedInput
-  receivedCoins?: Prisma.TransactionUncheckedUpdateManyWithoutReceiverNestedInput
   jobSubmissions?: Prisma.JobSubmissionsUncheckedUpdateManyWithoutEmployeeNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  receivedCoins?: Prisma.TransactionUncheckedUpdateManyWithoutReceiverNestedInput
+  sentCoins?: Prisma.TransactionUncheckedUpdateManyWithoutSenderNestedInput
+  transactions?: Prisma.TransactionUncheckedUpdateManyWithoutUserNestedInput
+  jobsAsEmployee?: Prisma.JobUncheckedUpdateManyWithoutEmployeesNestedInput
 }
 
 export type UserCreateWithoutSessionsInput = {
@@ -779,11 +779,11 @@ export type UserCreateWithoutSessionsInput = {
   stripe_account_id?: string | null
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
   jobs?: Prisma.JobCreateNestedManyWithoutEmployerInput
-  jobsAsEmployee?: Prisma.JobCreateNestedManyWithoutEmployeesInput
-  transactions?: Prisma.TransactionCreateNestedManyWithoutUserInput
-  sentCoins?: Prisma.TransactionCreateNestedManyWithoutSenderInput
-  receivedCoins?: Prisma.TransactionCreateNestedManyWithoutReceiverInput
   jobSubmissions?: Prisma.JobSubmissionsCreateNestedManyWithoutEmployeeInput
+  receivedCoins?: Prisma.TransactionCreateNestedManyWithoutReceiverInput
+  sentCoins?: Prisma.TransactionCreateNestedManyWithoutSenderInput
+  transactions?: Prisma.TransactionCreateNestedManyWithoutUserInput
+  jobsAsEmployee?: Prisma.JobCreateNestedManyWithoutEmployeesInput
 }
 
 export type UserUncheckedCreateWithoutSessionsInput = {
@@ -798,11 +798,11 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   stripe_account_id?: string | null
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   jobs?: Prisma.JobUncheckedCreateNestedManyWithoutEmployerInput
-  jobsAsEmployee?: Prisma.JobUncheckedCreateNestedManyWithoutEmployeesInput
-  transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutUserInput
-  sentCoins?: Prisma.TransactionUncheckedCreateNestedManyWithoutSenderInput
-  receivedCoins?: Prisma.TransactionUncheckedCreateNestedManyWithoutReceiverInput
   jobSubmissions?: Prisma.JobSubmissionsUncheckedCreateNestedManyWithoutEmployeeInput
+  receivedCoins?: Prisma.TransactionUncheckedCreateNestedManyWithoutReceiverInput
+  sentCoins?: Prisma.TransactionUncheckedCreateNestedManyWithoutSenderInput
+  transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutUserInput
+  jobsAsEmployee?: Prisma.JobUncheckedCreateNestedManyWithoutEmployeesInput
 }
 
 export type UserCreateOrConnectWithoutSessionsInput = {
@@ -833,11 +833,11 @@ export type UserUpdateWithoutSessionsInput = {
   stripe_account_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
   jobs?: Prisma.JobUpdateManyWithoutEmployerNestedInput
-  jobsAsEmployee?: Prisma.JobUpdateManyWithoutEmployeesNestedInput
-  transactions?: Prisma.TransactionUpdateManyWithoutUserNestedInput
-  sentCoins?: Prisma.TransactionUpdateManyWithoutSenderNestedInput
-  receivedCoins?: Prisma.TransactionUpdateManyWithoutReceiverNestedInput
   jobSubmissions?: Prisma.JobSubmissionsUpdateManyWithoutEmployeeNestedInput
+  receivedCoins?: Prisma.TransactionUpdateManyWithoutReceiverNestedInput
+  sentCoins?: Prisma.TransactionUpdateManyWithoutSenderNestedInput
+  transactions?: Prisma.TransactionUpdateManyWithoutUserNestedInput
+  jobsAsEmployee?: Prisma.JobUpdateManyWithoutEmployeesNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSessionsInput = {
@@ -852,11 +852,11 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   stripe_account_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   jobs?: Prisma.JobUncheckedUpdateManyWithoutEmployerNestedInput
-  jobsAsEmployee?: Prisma.JobUncheckedUpdateManyWithoutEmployeesNestedInput
-  transactions?: Prisma.TransactionUncheckedUpdateManyWithoutUserNestedInput
-  sentCoins?: Prisma.TransactionUncheckedUpdateManyWithoutSenderNestedInput
-  receivedCoins?: Prisma.TransactionUncheckedUpdateManyWithoutReceiverNestedInput
   jobSubmissions?: Prisma.JobSubmissionsUncheckedUpdateManyWithoutEmployeeNestedInput
+  receivedCoins?: Prisma.TransactionUncheckedUpdateManyWithoutReceiverNestedInput
+  sentCoins?: Prisma.TransactionUncheckedUpdateManyWithoutSenderNestedInput
+  transactions?: Prisma.TransactionUncheckedUpdateManyWithoutUserNestedInput
+  jobsAsEmployee?: Prisma.JobUncheckedUpdateManyWithoutEmployeesNestedInput
 }
 
 export type UserCreateWithoutJobsInput = {
@@ -870,12 +870,12 @@ export type UserCreateWithoutJobsInput = {
   coins?: number
   stripe_account_id?: string | null
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
-  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
-  jobsAsEmployee?: Prisma.JobCreateNestedManyWithoutEmployeesInput
-  transactions?: Prisma.TransactionCreateNestedManyWithoutUserInput
-  sentCoins?: Prisma.TransactionCreateNestedManyWithoutSenderInput
-  receivedCoins?: Prisma.TransactionCreateNestedManyWithoutReceiverInput
   jobSubmissions?: Prisma.JobSubmissionsCreateNestedManyWithoutEmployeeInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  receivedCoins?: Prisma.TransactionCreateNestedManyWithoutReceiverInput
+  sentCoins?: Prisma.TransactionCreateNestedManyWithoutSenderInput
+  transactions?: Prisma.TransactionCreateNestedManyWithoutUserInput
+  jobsAsEmployee?: Prisma.JobCreateNestedManyWithoutEmployeesInput
 }
 
 export type UserUncheckedCreateWithoutJobsInput = {
@@ -889,12 +889,12 @@ export type UserUncheckedCreateWithoutJobsInput = {
   coins?: number
   stripe_account_id?: string | null
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
-  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
-  jobsAsEmployee?: Prisma.JobUncheckedCreateNestedManyWithoutEmployeesInput
-  transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutUserInput
-  sentCoins?: Prisma.TransactionUncheckedCreateNestedManyWithoutSenderInput
-  receivedCoins?: Prisma.TransactionUncheckedCreateNestedManyWithoutReceiverInput
   jobSubmissions?: Prisma.JobSubmissionsUncheckedCreateNestedManyWithoutEmployeeInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  receivedCoins?: Prisma.TransactionUncheckedCreateNestedManyWithoutReceiverInput
+  sentCoins?: Prisma.TransactionUncheckedCreateNestedManyWithoutSenderInput
+  transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutUserInput
+  jobsAsEmployee?: Prisma.JobUncheckedCreateNestedManyWithoutEmployeesInput
 }
 
 export type UserCreateOrConnectWithoutJobsInput = {
@@ -913,12 +913,12 @@ export type UserCreateWithoutJobsAsEmployeeInput = {
   coins?: number
   stripe_account_id?: string | null
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
-  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
   jobs?: Prisma.JobCreateNestedManyWithoutEmployerInput
-  transactions?: Prisma.TransactionCreateNestedManyWithoutUserInput
-  sentCoins?: Prisma.TransactionCreateNestedManyWithoutSenderInput
-  receivedCoins?: Prisma.TransactionCreateNestedManyWithoutReceiverInput
   jobSubmissions?: Prisma.JobSubmissionsCreateNestedManyWithoutEmployeeInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  receivedCoins?: Prisma.TransactionCreateNestedManyWithoutReceiverInput
+  sentCoins?: Prisma.TransactionCreateNestedManyWithoutSenderInput
+  transactions?: Prisma.TransactionCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutJobsAsEmployeeInput = {
@@ -932,12 +932,12 @@ export type UserUncheckedCreateWithoutJobsAsEmployeeInput = {
   coins?: number
   stripe_account_id?: string | null
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
-  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   jobs?: Prisma.JobUncheckedCreateNestedManyWithoutEmployerInput
-  transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutUserInput
-  sentCoins?: Prisma.TransactionUncheckedCreateNestedManyWithoutSenderInput
-  receivedCoins?: Prisma.TransactionUncheckedCreateNestedManyWithoutReceiverInput
   jobSubmissions?: Prisma.JobSubmissionsUncheckedCreateNestedManyWithoutEmployeeInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  receivedCoins?: Prisma.TransactionUncheckedCreateNestedManyWithoutReceiverInput
+  sentCoins?: Prisma.TransactionUncheckedCreateNestedManyWithoutSenderInput
+  transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutJobsAsEmployeeInput = {
@@ -967,12 +967,12 @@ export type UserUpdateWithoutJobsInput = {
   coins?: Prisma.IntFieldUpdateOperationsInput | number
   stripe_account_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
-  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
-  jobsAsEmployee?: Prisma.JobUpdateManyWithoutEmployeesNestedInput
-  transactions?: Prisma.TransactionUpdateManyWithoutUserNestedInput
-  sentCoins?: Prisma.TransactionUpdateManyWithoutSenderNestedInput
-  receivedCoins?: Prisma.TransactionUpdateManyWithoutReceiverNestedInput
   jobSubmissions?: Prisma.JobSubmissionsUpdateManyWithoutEmployeeNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  receivedCoins?: Prisma.TransactionUpdateManyWithoutReceiverNestedInput
+  sentCoins?: Prisma.TransactionUpdateManyWithoutSenderNestedInput
+  transactions?: Prisma.TransactionUpdateManyWithoutUserNestedInput
+  jobsAsEmployee?: Prisma.JobUpdateManyWithoutEmployeesNestedInput
 }
 
 export type UserUncheckedUpdateWithoutJobsInput = {
@@ -986,12 +986,12 @@ export type UserUncheckedUpdateWithoutJobsInput = {
   coins?: Prisma.IntFieldUpdateOperationsInput | number
   stripe_account_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
-  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
-  jobsAsEmployee?: Prisma.JobUncheckedUpdateManyWithoutEmployeesNestedInput
-  transactions?: Prisma.TransactionUncheckedUpdateManyWithoutUserNestedInput
-  sentCoins?: Prisma.TransactionUncheckedUpdateManyWithoutSenderNestedInput
-  receivedCoins?: Prisma.TransactionUncheckedUpdateManyWithoutReceiverNestedInput
   jobSubmissions?: Prisma.JobSubmissionsUncheckedUpdateManyWithoutEmployeeNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  receivedCoins?: Prisma.TransactionUncheckedUpdateManyWithoutReceiverNestedInput
+  sentCoins?: Prisma.TransactionUncheckedUpdateManyWithoutSenderNestedInput
+  transactions?: Prisma.TransactionUncheckedUpdateManyWithoutUserNestedInput
+  jobsAsEmployee?: Prisma.JobUncheckedUpdateManyWithoutEmployeesNestedInput
 }
 
 export type UserUpsertWithWhereUniqueWithoutJobsAsEmployeeInput = {
@@ -1025,92 +1025,6 @@ export type UserScalarWhereInput = {
   stripe_account_id?: Prisma.StringNullableFilter<"User"> | string | null
 }
 
-export type UserCreateWithoutTransactionsInput = {
-  id?: string
-  name?: string | null
-  email: string
-  emailVerified?: Date | string | null
-  image?: string | null
-  password: string
-  role?: string
-  coins?: number
-  stripe_account_id?: string | null
-  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
-  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
-  jobs?: Prisma.JobCreateNestedManyWithoutEmployerInput
-  jobsAsEmployee?: Prisma.JobCreateNestedManyWithoutEmployeesInput
-  sentCoins?: Prisma.TransactionCreateNestedManyWithoutSenderInput
-  receivedCoins?: Prisma.TransactionCreateNestedManyWithoutReceiverInput
-  jobSubmissions?: Prisma.JobSubmissionsCreateNestedManyWithoutEmployeeInput
-}
-
-export type UserUncheckedCreateWithoutTransactionsInput = {
-  id?: string
-  name?: string | null
-  email: string
-  emailVerified?: Date | string | null
-  image?: string | null
-  password: string
-  role?: string
-  coins?: number
-  stripe_account_id?: string | null
-  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
-  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
-  jobs?: Prisma.JobUncheckedCreateNestedManyWithoutEmployerInput
-  jobsAsEmployee?: Prisma.JobUncheckedCreateNestedManyWithoutEmployeesInput
-  sentCoins?: Prisma.TransactionUncheckedCreateNestedManyWithoutSenderInput
-  receivedCoins?: Prisma.TransactionUncheckedCreateNestedManyWithoutReceiverInput
-  jobSubmissions?: Prisma.JobSubmissionsUncheckedCreateNestedManyWithoutEmployeeInput
-}
-
-export type UserCreateOrConnectWithoutTransactionsInput = {
-  where: Prisma.UserWhereUniqueInput
-  create: Prisma.XOR<Prisma.UserCreateWithoutTransactionsInput, Prisma.UserUncheckedCreateWithoutTransactionsInput>
-}
-
-export type UserCreateWithoutSentCoinsInput = {
-  id?: string
-  name?: string | null
-  email: string
-  emailVerified?: Date | string | null
-  image?: string | null
-  password: string
-  role?: string
-  coins?: number
-  stripe_account_id?: string | null
-  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
-  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
-  jobs?: Prisma.JobCreateNestedManyWithoutEmployerInput
-  jobsAsEmployee?: Prisma.JobCreateNestedManyWithoutEmployeesInput
-  transactions?: Prisma.TransactionCreateNestedManyWithoutUserInput
-  receivedCoins?: Prisma.TransactionCreateNestedManyWithoutReceiverInput
-  jobSubmissions?: Prisma.JobSubmissionsCreateNestedManyWithoutEmployeeInput
-}
-
-export type UserUncheckedCreateWithoutSentCoinsInput = {
-  id?: string
-  name?: string | null
-  email: string
-  emailVerified?: Date | string | null
-  image?: string | null
-  password: string
-  role?: string
-  coins?: number
-  stripe_account_id?: string | null
-  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
-  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
-  jobs?: Prisma.JobUncheckedCreateNestedManyWithoutEmployerInput
-  jobsAsEmployee?: Prisma.JobUncheckedCreateNestedManyWithoutEmployeesInput
-  transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutUserInput
-  receivedCoins?: Prisma.TransactionUncheckedCreateNestedManyWithoutReceiverInput
-  jobSubmissions?: Prisma.JobSubmissionsUncheckedCreateNestedManyWithoutEmployeeInput
-}
-
-export type UserCreateOrConnectWithoutSentCoinsInput = {
-  where: Prisma.UserWhereUniqueInput
-  create: Prisma.XOR<Prisma.UserCreateWithoutSentCoinsInput, Prisma.UserUncheckedCreateWithoutSentCoinsInput>
-}
-
 export type UserCreateWithoutReceivedCoinsInput = {
   id?: string
   name?: string | null
@@ -1122,12 +1036,12 @@ export type UserCreateWithoutReceivedCoinsInput = {
   coins?: number
   stripe_account_id?: string | null
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
-  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
   jobs?: Prisma.JobCreateNestedManyWithoutEmployerInput
-  jobsAsEmployee?: Prisma.JobCreateNestedManyWithoutEmployeesInput
-  transactions?: Prisma.TransactionCreateNestedManyWithoutUserInput
-  sentCoins?: Prisma.TransactionCreateNestedManyWithoutSenderInput
   jobSubmissions?: Prisma.JobSubmissionsCreateNestedManyWithoutEmployeeInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  sentCoins?: Prisma.TransactionCreateNestedManyWithoutSenderInput
+  transactions?: Prisma.TransactionCreateNestedManyWithoutUserInput
+  jobsAsEmployee?: Prisma.JobCreateNestedManyWithoutEmployeesInput
 }
 
 export type UserUncheckedCreateWithoutReceivedCoinsInput = {
@@ -1141,12 +1055,12 @@ export type UserUncheckedCreateWithoutReceivedCoinsInput = {
   coins?: number
   stripe_account_id?: string | null
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
-  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   jobs?: Prisma.JobUncheckedCreateNestedManyWithoutEmployerInput
-  jobsAsEmployee?: Prisma.JobUncheckedCreateNestedManyWithoutEmployeesInput
-  transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutUserInput
-  sentCoins?: Prisma.TransactionUncheckedCreateNestedManyWithoutSenderInput
   jobSubmissions?: Prisma.JobSubmissionsUncheckedCreateNestedManyWithoutEmployeeInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  sentCoins?: Prisma.TransactionUncheckedCreateNestedManyWithoutSenderInput
+  transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutUserInput
+  jobsAsEmployee?: Prisma.JobUncheckedCreateNestedManyWithoutEmployeesInput
 }
 
 export type UserCreateOrConnectWithoutReceivedCoinsInput = {
@@ -1154,102 +1068,90 @@ export type UserCreateOrConnectWithoutReceivedCoinsInput = {
   create: Prisma.XOR<Prisma.UserCreateWithoutReceivedCoinsInput, Prisma.UserUncheckedCreateWithoutReceivedCoinsInput>
 }
 
-export type UserUpsertWithoutTransactionsInput = {
-  update: Prisma.XOR<Prisma.UserUpdateWithoutTransactionsInput, Prisma.UserUncheckedUpdateWithoutTransactionsInput>
-  create: Prisma.XOR<Prisma.UserCreateWithoutTransactionsInput, Prisma.UserUncheckedCreateWithoutTransactionsInput>
-  where?: Prisma.UserWhereInput
+export type UserCreateWithoutSentCoinsInput = {
+  id?: string
+  name?: string | null
+  email: string
+  emailVerified?: Date | string | null
+  image?: string | null
+  password: string
+  role?: string
+  coins?: number
+  stripe_account_id?: string | null
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  jobs?: Prisma.JobCreateNestedManyWithoutEmployerInput
+  jobSubmissions?: Prisma.JobSubmissionsCreateNestedManyWithoutEmployeeInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  receivedCoins?: Prisma.TransactionCreateNestedManyWithoutReceiverInput
+  transactions?: Prisma.TransactionCreateNestedManyWithoutUserInput
+  jobsAsEmployee?: Prisma.JobCreateNestedManyWithoutEmployeesInput
 }
 
-export type UserUpdateToOneWithWhereWithoutTransactionsInput = {
-  where?: Prisma.UserWhereInput
-  data: Prisma.XOR<Prisma.UserUpdateWithoutTransactionsInput, Prisma.UserUncheckedUpdateWithoutTransactionsInput>
+export type UserUncheckedCreateWithoutSentCoinsInput = {
+  id?: string
+  name?: string | null
+  email: string
+  emailVerified?: Date | string | null
+  image?: string | null
+  password: string
+  role?: string
+  coins?: number
+  stripe_account_id?: string | null
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  jobs?: Prisma.JobUncheckedCreateNestedManyWithoutEmployerInput
+  jobSubmissions?: Prisma.JobSubmissionsUncheckedCreateNestedManyWithoutEmployeeInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  receivedCoins?: Prisma.TransactionUncheckedCreateNestedManyWithoutReceiverInput
+  transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutUserInput
+  jobsAsEmployee?: Prisma.JobUncheckedCreateNestedManyWithoutEmployeesInput
 }
 
-export type UserUpdateWithoutTransactionsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  email?: Prisma.StringFieldUpdateOperationsInput | string
-  emailVerified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  password?: Prisma.StringFieldUpdateOperationsInput | string
-  role?: Prisma.StringFieldUpdateOperationsInput | string
-  coins?: Prisma.IntFieldUpdateOperationsInput | number
-  stripe_account_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
-  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
-  jobs?: Prisma.JobUpdateManyWithoutEmployerNestedInput
-  jobsAsEmployee?: Prisma.JobUpdateManyWithoutEmployeesNestedInput
-  sentCoins?: Prisma.TransactionUpdateManyWithoutSenderNestedInput
-  receivedCoins?: Prisma.TransactionUpdateManyWithoutReceiverNestedInput
-  jobSubmissions?: Prisma.JobSubmissionsUpdateManyWithoutEmployeeNestedInput
-}
-
-export type UserUncheckedUpdateWithoutTransactionsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  email?: Prisma.StringFieldUpdateOperationsInput | string
-  emailVerified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  password?: Prisma.StringFieldUpdateOperationsInput | string
-  role?: Prisma.StringFieldUpdateOperationsInput | string
-  coins?: Prisma.IntFieldUpdateOperationsInput | number
-  stripe_account_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
-  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
-  jobs?: Prisma.JobUncheckedUpdateManyWithoutEmployerNestedInput
-  jobsAsEmployee?: Prisma.JobUncheckedUpdateManyWithoutEmployeesNestedInput
-  sentCoins?: Prisma.TransactionUncheckedUpdateManyWithoutSenderNestedInput
-  receivedCoins?: Prisma.TransactionUncheckedUpdateManyWithoutReceiverNestedInput
-  jobSubmissions?: Prisma.JobSubmissionsUncheckedUpdateManyWithoutEmployeeNestedInput
-}
-
-export type UserUpsertWithoutSentCoinsInput = {
-  update: Prisma.XOR<Prisma.UserUpdateWithoutSentCoinsInput, Prisma.UserUncheckedUpdateWithoutSentCoinsInput>
+export type UserCreateOrConnectWithoutSentCoinsInput = {
+  where: Prisma.UserWhereUniqueInput
   create: Prisma.XOR<Prisma.UserCreateWithoutSentCoinsInput, Prisma.UserUncheckedCreateWithoutSentCoinsInput>
-  where?: Prisma.UserWhereInput
 }
 
-export type UserUpdateToOneWithWhereWithoutSentCoinsInput = {
-  where?: Prisma.UserWhereInput
-  data: Prisma.XOR<Prisma.UserUpdateWithoutSentCoinsInput, Prisma.UserUncheckedUpdateWithoutSentCoinsInput>
+export type UserCreateWithoutTransactionsInput = {
+  id?: string
+  name?: string | null
+  email: string
+  emailVerified?: Date | string | null
+  image?: string | null
+  password: string
+  role?: string
+  coins?: number
+  stripe_account_id?: string | null
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  jobs?: Prisma.JobCreateNestedManyWithoutEmployerInput
+  jobSubmissions?: Prisma.JobSubmissionsCreateNestedManyWithoutEmployeeInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  receivedCoins?: Prisma.TransactionCreateNestedManyWithoutReceiverInput
+  sentCoins?: Prisma.TransactionCreateNestedManyWithoutSenderInput
+  jobsAsEmployee?: Prisma.JobCreateNestedManyWithoutEmployeesInput
 }
 
-export type UserUpdateWithoutSentCoinsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  email?: Prisma.StringFieldUpdateOperationsInput | string
-  emailVerified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  password?: Prisma.StringFieldUpdateOperationsInput | string
-  role?: Prisma.StringFieldUpdateOperationsInput | string
-  coins?: Prisma.IntFieldUpdateOperationsInput | number
-  stripe_account_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
-  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
-  jobs?: Prisma.JobUpdateManyWithoutEmployerNestedInput
-  jobsAsEmployee?: Prisma.JobUpdateManyWithoutEmployeesNestedInput
-  transactions?: Prisma.TransactionUpdateManyWithoutUserNestedInput
-  receivedCoins?: Prisma.TransactionUpdateManyWithoutReceiverNestedInput
-  jobSubmissions?: Prisma.JobSubmissionsUpdateManyWithoutEmployeeNestedInput
+export type UserUncheckedCreateWithoutTransactionsInput = {
+  id?: string
+  name?: string | null
+  email: string
+  emailVerified?: Date | string | null
+  image?: string | null
+  password: string
+  role?: string
+  coins?: number
+  stripe_account_id?: string | null
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  jobs?: Prisma.JobUncheckedCreateNestedManyWithoutEmployerInput
+  jobSubmissions?: Prisma.JobSubmissionsUncheckedCreateNestedManyWithoutEmployeeInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  receivedCoins?: Prisma.TransactionUncheckedCreateNestedManyWithoutReceiverInput
+  sentCoins?: Prisma.TransactionUncheckedCreateNestedManyWithoutSenderInput
+  jobsAsEmployee?: Prisma.JobUncheckedCreateNestedManyWithoutEmployeesInput
 }
 
-export type UserUncheckedUpdateWithoutSentCoinsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  email?: Prisma.StringFieldUpdateOperationsInput | string
-  emailVerified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  password?: Prisma.StringFieldUpdateOperationsInput | string
-  role?: Prisma.StringFieldUpdateOperationsInput | string
-  coins?: Prisma.IntFieldUpdateOperationsInput | number
-  stripe_account_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
-  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
-  jobs?: Prisma.JobUncheckedUpdateManyWithoutEmployerNestedInput
-  jobsAsEmployee?: Prisma.JobUncheckedUpdateManyWithoutEmployeesNestedInput
-  transactions?: Prisma.TransactionUncheckedUpdateManyWithoutUserNestedInput
-  receivedCoins?: Prisma.TransactionUncheckedUpdateManyWithoutReceiverNestedInput
-  jobSubmissions?: Prisma.JobSubmissionsUncheckedUpdateManyWithoutEmployeeNestedInput
+export type UserCreateOrConnectWithoutTransactionsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutTransactionsInput, Prisma.UserUncheckedCreateWithoutTransactionsInput>
 }
 
 export type UserUpsertWithoutReceivedCoinsInput = {
@@ -1274,12 +1176,12 @@ export type UserUpdateWithoutReceivedCoinsInput = {
   coins?: Prisma.IntFieldUpdateOperationsInput | number
   stripe_account_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
-  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
   jobs?: Prisma.JobUpdateManyWithoutEmployerNestedInput
-  jobsAsEmployee?: Prisma.JobUpdateManyWithoutEmployeesNestedInput
-  transactions?: Prisma.TransactionUpdateManyWithoutUserNestedInput
-  sentCoins?: Prisma.TransactionUpdateManyWithoutSenderNestedInput
   jobSubmissions?: Prisma.JobSubmissionsUpdateManyWithoutEmployeeNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  sentCoins?: Prisma.TransactionUpdateManyWithoutSenderNestedInput
+  transactions?: Prisma.TransactionUpdateManyWithoutUserNestedInput
+  jobsAsEmployee?: Prisma.JobUpdateManyWithoutEmployeesNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReceivedCoinsInput = {
@@ -1293,12 +1195,110 @@ export type UserUncheckedUpdateWithoutReceivedCoinsInput = {
   coins?: Prisma.IntFieldUpdateOperationsInput | number
   stripe_account_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
-  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   jobs?: Prisma.JobUncheckedUpdateManyWithoutEmployerNestedInput
-  jobsAsEmployee?: Prisma.JobUncheckedUpdateManyWithoutEmployeesNestedInput
-  transactions?: Prisma.TransactionUncheckedUpdateManyWithoutUserNestedInput
-  sentCoins?: Prisma.TransactionUncheckedUpdateManyWithoutSenderNestedInput
   jobSubmissions?: Prisma.JobSubmissionsUncheckedUpdateManyWithoutEmployeeNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  sentCoins?: Prisma.TransactionUncheckedUpdateManyWithoutSenderNestedInput
+  transactions?: Prisma.TransactionUncheckedUpdateManyWithoutUserNestedInput
+  jobsAsEmployee?: Prisma.JobUncheckedUpdateManyWithoutEmployeesNestedInput
+}
+
+export type UserUpsertWithoutSentCoinsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutSentCoinsInput, Prisma.UserUncheckedUpdateWithoutSentCoinsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutSentCoinsInput, Prisma.UserUncheckedCreateWithoutSentCoinsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutSentCoinsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutSentCoinsInput, Prisma.UserUncheckedUpdateWithoutSentCoinsInput>
+}
+
+export type UserUpdateWithoutSentCoinsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.StringFieldUpdateOperationsInput | string
+  coins?: Prisma.IntFieldUpdateOperationsInput | number
+  stripe_account_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  jobs?: Prisma.JobUpdateManyWithoutEmployerNestedInput
+  jobSubmissions?: Prisma.JobSubmissionsUpdateManyWithoutEmployeeNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  receivedCoins?: Prisma.TransactionUpdateManyWithoutReceiverNestedInput
+  transactions?: Prisma.TransactionUpdateManyWithoutUserNestedInput
+  jobsAsEmployee?: Prisma.JobUpdateManyWithoutEmployeesNestedInput
+}
+
+export type UserUncheckedUpdateWithoutSentCoinsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.StringFieldUpdateOperationsInput | string
+  coins?: Prisma.IntFieldUpdateOperationsInput | number
+  stripe_account_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  jobs?: Prisma.JobUncheckedUpdateManyWithoutEmployerNestedInput
+  jobSubmissions?: Prisma.JobSubmissionsUncheckedUpdateManyWithoutEmployeeNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  receivedCoins?: Prisma.TransactionUncheckedUpdateManyWithoutReceiverNestedInput
+  transactions?: Prisma.TransactionUncheckedUpdateManyWithoutUserNestedInput
+  jobsAsEmployee?: Prisma.JobUncheckedUpdateManyWithoutEmployeesNestedInput
+}
+
+export type UserUpsertWithoutTransactionsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutTransactionsInput, Prisma.UserUncheckedUpdateWithoutTransactionsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutTransactionsInput, Prisma.UserUncheckedCreateWithoutTransactionsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutTransactionsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutTransactionsInput, Prisma.UserUncheckedUpdateWithoutTransactionsInput>
+}
+
+export type UserUpdateWithoutTransactionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.StringFieldUpdateOperationsInput | string
+  coins?: Prisma.IntFieldUpdateOperationsInput | number
+  stripe_account_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  jobs?: Prisma.JobUpdateManyWithoutEmployerNestedInput
+  jobSubmissions?: Prisma.JobSubmissionsUpdateManyWithoutEmployeeNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  receivedCoins?: Prisma.TransactionUpdateManyWithoutReceiverNestedInput
+  sentCoins?: Prisma.TransactionUpdateManyWithoutSenderNestedInput
+  jobsAsEmployee?: Prisma.JobUpdateManyWithoutEmployeesNestedInput
+}
+
+export type UserUncheckedUpdateWithoutTransactionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.StringFieldUpdateOperationsInput | string
+  coins?: Prisma.IntFieldUpdateOperationsInput | number
+  stripe_account_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  jobs?: Prisma.JobUncheckedUpdateManyWithoutEmployerNestedInput
+  jobSubmissions?: Prisma.JobSubmissionsUncheckedUpdateManyWithoutEmployeeNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  receivedCoins?: Prisma.TransactionUncheckedUpdateManyWithoutReceiverNestedInput
+  sentCoins?: Prisma.TransactionUncheckedUpdateManyWithoutSenderNestedInput
+  jobsAsEmployee?: Prisma.JobUncheckedUpdateManyWithoutEmployeesNestedInput
 }
 
 export type UserCreateWithoutJobSubmissionsInput = {
@@ -1312,12 +1312,12 @@ export type UserCreateWithoutJobSubmissionsInput = {
   coins?: number
   stripe_account_id?: string | null
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
-  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
   jobs?: Prisma.JobCreateNestedManyWithoutEmployerInput
-  jobsAsEmployee?: Prisma.JobCreateNestedManyWithoutEmployeesInput
-  transactions?: Prisma.TransactionCreateNestedManyWithoutUserInput
-  sentCoins?: Prisma.TransactionCreateNestedManyWithoutSenderInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
   receivedCoins?: Prisma.TransactionCreateNestedManyWithoutReceiverInput
+  sentCoins?: Prisma.TransactionCreateNestedManyWithoutSenderInput
+  transactions?: Prisma.TransactionCreateNestedManyWithoutUserInput
+  jobsAsEmployee?: Prisma.JobCreateNestedManyWithoutEmployeesInput
 }
 
 export type UserUncheckedCreateWithoutJobSubmissionsInput = {
@@ -1331,12 +1331,12 @@ export type UserUncheckedCreateWithoutJobSubmissionsInput = {
   coins?: number
   stripe_account_id?: string | null
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
-  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   jobs?: Prisma.JobUncheckedCreateNestedManyWithoutEmployerInput
-  jobsAsEmployee?: Prisma.JobUncheckedCreateNestedManyWithoutEmployeesInput
-  transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutUserInput
-  sentCoins?: Prisma.TransactionUncheckedCreateNestedManyWithoutSenderInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   receivedCoins?: Prisma.TransactionUncheckedCreateNestedManyWithoutReceiverInput
+  sentCoins?: Prisma.TransactionUncheckedCreateNestedManyWithoutSenderInput
+  transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutUserInput
+  jobsAsEmployee?: Prisma.JobUncheckedCreateNestedManyWithoutEmployeesInput
 }
 
 export type UserCreateOrConnectWithoutJobSubmissionsInput = {
@@ -1366,12 +1366,12 @@ export type UserUpdateWithoutJobSubmissionsInput = {
   coins?: Prisma.IntFieldUpdateOperationsInput | number
   stripe_account_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
-  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
   jobs?: Prisma.JobUpdateManyWithoutEmployerNestedInput
-  jobsAsEmployee?: Prisma.JobUpdateManyWithoutEmployeesNestedInput
-  transactions?: Prisma.TransactionUpdateManyWithoutUserNestedInput
-  sentCoins?: Prisma.TransactionUpdateManyWithoutSenderNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
   receivedCoins?: Prisma.TransactionUpdateManyWithoutReceiverNestedInput
+  sentCoins?: Prisma.TransactionUpdateManyWithoutSenderNestedInput
+  transactions?: Prisma.TransactionUpdateManyWithoutUserNestedInput
+  jobsAsEmployee?: Prisma.JobUpdateManyWithoutEmployeesNestedInput
 }
 
 export type UserUncheckedUpdateWithoutJobSubmissionsInput = {
@@ -1385,12 +1385,12 @@ export type UserUncheckedUpdateWithoutJobSubmissionsInput = {
   coins?: Prisma.IntFieldUpdateOperationsInput | number
   stripe_account_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
-  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   jobs?: Prisma.JobUncheckedUpdateManyWithoutEmployerNestedInput
-  jobsAsEmployee?: Prisma.JobUncheckedUpdateManyWithoutEmployeesNestedInput
-  transactions?: Prisma.TransactionUncheckedUpdateManyWithoutUserNestedInput
-  sentCoins?: Prisma.TransactionUncheckedUpdateManyWithoutSenderNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   receivedCoins?: Prisma.TransactionUncheckedUpdateManyWithoutReceiverNestedInput
+  sentCoins?: Prisma.TransactionUncheckedUpdateManyWithoutSenderNestedInput
+  transactions?: Prisma.TransactionUncheckedUpdateManyWithoutUserNestedInput
+  jobsAsEmployee?: Prisma.JobUncheckedUpdateManyWithoutEmployeesNestedInput
 }
 
 export type UserUpdateWithoutJobsAsEmployeeInput = {
@@ -1404,12 +1404,12 @@ export type UserUpdateWithoutJobsAsEmployeeInput = {
   coins?: Prisma.IntFieldUpdateOperationsInput | number
   stripe_account_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
-  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
   jobs?: Prisma.JobUpdateManyWithoutEmployerNestedInput
-  transactions?: Prisma.TransactionUpdateManyWithoutUserNestedInput
-  sentCoins?: Prisma.TransactionUpdateManyWithoutSenderNestedInput
-  receivedCoins?: Prisma.TransactionUpdateManyWithoutReceiverNestedInput
   jobSubmissions?: Prisma.JobSubmissionsUpdateManyWithoutEmployeeNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  receivedCoins?: Prisma.TransactionUpdateManyWithoutReceiverNestedInput
+  sentCoins?: Prisma.TransactionUpdateManyWithoutSenderNestedInput
+  transactions?: Prisma.TransactionUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutJobsAsEmployeeInput = {
@@ -1423,12 +1423,12 @@ export type UserUncheckedUpdateWithoutJobsAsEmployeeInput = {
   coins?: Prisma.IntFieldUpdateOperationsInput | number
   stripe_account_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
-  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   jobs?: Prisma.JobUncheckedUpdateManyWithoutEmployerNestedInput
-  transactions?: Prisma.TransactionUncheckedUpdateManyWithoutUserNestedInput
-  sentCoins?: Prisma.TransactionUncheckedUpdateManyWithoutSenderNestedInput
-  receivedCoins?: Prisma.TransactionUncheckedUpdateManyWithoutReceiverNestedInput
   jobSubmissions?: Prisma.JobSubmissionsUncheckedUpdateManyWithoutEmployeeNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  receivedCoins?: Prisma.TransactionUncheckedUpdateManyWithoutReceiverNestedInput
+  sentCoins?: Prisma.TransactionUncheckedUpdateManyWithoutSenderNestedInput
+  transactions?: Prisma.TransactionUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateManyWithoutJobsAsEmployeeInput = {
@@ -1450,24 +1450,24 @@ export type UserUncheckedUpdateManyWithoutJobsAsEmployeeInput = {
 
 export type UserCountOutputType = {
   accounts: number
-  sessions: number
   jobs: number
-  jobsAsEmployee: number
-  transactions: number
-  sentCoins: number
-  receivedCoins: number
   jobSubmissions: number
+  sessions: number
+  receivedCoins: number
+  sentCoins: number
+  transactions: number
+  jobsAsEmployee: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   accounts?: boolean | UserCountOutputTypeCountAccountsArgs
-  sessions?: boolean | UserCountOutputTypeCountSessionsArgs
   jobs?: boolean | UserCountOutputTypeCountJobsArgs
-  jobsAsEmployee?: boolean | UserCountOutputTypeCountJobsAsEmployeeArgs
-  transactions?: boolean | UserCountOutputTypeCountTransactionsArgs
-  sentCoins?: boolean | UserCountOutputTypeCountSentCoinsArgs
-  receivedCoins?: boolean | UserCountOutputTypeCountReceivedCoinsArgs
   jobSubmissions?: boolean | UserCountOutputTypeCountJobSubmissionsArgs
+  sessions?: boolean | UserCountOutputTypeCountSessionsArgs
+  receivedCoins?: boolean | UserCountOutputTypeCountReceivedCoinsArgs
+  sentCoins?: boolean | UserCountOutputTypeCountSentCoinsArgs
+  transactions?: boolean | UserCountOutputTypeCountTransactionsArgs
+  jobsAsEmployee?: boolean | UserCountOutputTypeCountJobsAsEmployeeArgs
 }
 
 /**
@@ -1490,13 +1490,6 @@ export type UserCountOutputTypeCountAccountsArgs<ExtArgs extends runtime.Types.E
 /**
  * UserCountOutputType without action
  */
-export type UserCountOutputTypeCountSessionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.SessionWhereInput
-}
-
-/**
- * UserCountOutputType without action
- */
 export type UserCountOutputTypeCountJobsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.JobWhereInput
 }
@@ -1504,14 +1497,21 @@ export type UserCountOutputTypeCountJobsArgs<ExtArgs extends runtime.Types.Exten
 /**
  * UserCountOutputType without action
  */
-export type UserCountOutputTypeCountJobsAsEmployeeArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.JobWhereInput
+export type UserCountOutputTypeCountJobSubmissionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.JobSubmissionsWhereInput
 }
 
 /**
  * UserCountOutputType without action
  */
-export type UserCountOutputTypeCountTransactionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type UserCountOutputTypeCountSessionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SessionWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountReceivedCoinsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.TransactionWhereInput
 }
 
@@ -1525,15 +1525,15 @@ export type UserCountOutputTypeCountSentCoinsArgs<ExtArgs extends runtime.Types.
 /**
  * UserCountOutputType without action
  */
-export type UserCountOutputTypeCountReceivedCoinsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type UserCountOutputTypeCountTransactionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.TransactionWhereInput
 }
 
 /**
  * UserCountOutputType without action
  */
-export type UserCountOutputTypeCountJobSubmissionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.JobSubmissionsWhereInput
+export type UserCountOutputTypeCountJobsAsEmployeeArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.JobWhereInput
 }
 
 
@@ -1548,13 +1548,13 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   coins?: boolean
   stripe_account_id?: boolean
   accounts?: boolean | Prisma.User$accountsArgs<ExtArgs>
-  sessions?: boolean | Prisma.User$sessionsArgs<ExtArgs>
   jobs?: boolean | Prisma.User$jobsArgs<ExtArgs>
-  jobsAsEmployee?: boolean | Prisma.User$jobsAsEmployeeArgs<ExtArgs>
-  transactions?: boolean | Prisma.User$transactionsArgs<ExtArgs>
-  sentCoins?: boolean | Prisma.User$sentCoinsArgs<ExtArgs>
-  receivedCoins?: boolean | Prisma.User$receivedCoinsArgs<ExtArgs>
   jobSubmissions?: boolean | Prisma.User$jobSubmissionsArgs<ExtArgs>
+  sessions?: boolean | Prisma.User$sessionsArgs<ExtArgs>
+  receivedCoins?: boolean | Prisma.User$receivedCoinsArgs<ExtArgs>
+  sentCoins?: boolean | Prisma.User$sentCoinsArgs<ExtArgs>
+  transactions?: boolean | Prisma.User$transactionsArgs<ExtArgs>
+  jobsAsEmployee?: boolean | Prisma.User$jobsAsEmployeeArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -1597,13 +1597,13 @@ export type UserSelectScalar = {
 export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "email" | "emailVerified" | "image" | "password" | "role" | "coins" | "stripe_account_id", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   accounts?: boolean | Prisma.User$accountsArgs<ExtArgs>
-  sessions?: boolean | Prisma.User$sessionsArgs<ExtArgs>
   jobs?: boolean | Prisma.User$jobsArgs<ExtArgs>
-  jobsAsEmployee?: boolean | Prisma.User$jobsAsEmployeeArgs<ExtArgs>
-  transactions?: boolean | Prisma.User$transactionsArgs<ExtArgs>
-  sentCoins?: boolean | Prisma.User$sentCoinsArgs<ExtArgs>
-  receivedCoins?: boolean | Prisma.User$receivedCoinsArgs<ExtArgs>
   jobSubmissions?: boolean | Prisma.User$jobSubmissionsArgs<ExtArgs>
+  sessions?: boolean | Prisma.User$sessionsArgs<ExtArgs>
+  receivedCoins?: boolean | Prisma.User$receivedCoinsArgs<ExtArgs>
+  sentCoins?: boolean | Prisma.User$sentCoinsArgs<ExtArgs>
+  transactions?: boolean | Prisma.User$transactionsArgs<ExtArgs>
+  jobsAsEmployee?: boolean | Prisma.User$jobsAsEmployeeArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -1613,13 +1613,13 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   name: "User"
   objects: {
     accounts: Prisma.$AccountPayload<ExtArgs>[]
-    sessions: Prisma.$SessionPayload<ExtArgs>[]
     jobs: Prisma.$JobPayload<ExtArgs>[]
-    jobsAsEmployee: Prisma.$JobPayload<ExtArgs>[]
-    transactions: Prisma.$TransactionPayload<ExtArgs>[]
-    sentCoins: Prisma.$TransactionPayload<ExtArgs>[]
-    receivedCoins: Prisma.$TransactionPayload<ExtArgs>[]
     jobSubmissions: Prisma.$JobSubmissionsPayload<ExtArgs>[]
+    sessions: Prisma.$SessionPayload<ExtArgs>[]
+    receivedCoins: Prisma.$TransactionPayload<ExtArgs>[]
+    sentCoins: Prisma.$TransactionPayload<ExtArgs>[]
+    transactions: Prisma.$TransactionPayload<ExtArgs>[]
+    jobsAsEmployee: Prisma.$JobPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2026,13 +2026,13 @@ readonly fields: UserFieldRefs;
 export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   accounts<T extends Prisma.User$accountsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$accountsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  sessions<T extends Prisma.User$sessionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$sessionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   jobs<T extends Prisma.User$jobsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$jobsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$JobPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  jobsAsEmployee<T extends Prisma.User$jobsAsEmployeeArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$jobsAsEmployeeArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$JobPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  transactions<T extends Prisma.User$transactionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$transactionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TransactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  sentCoins<T extends Prisma.User$sentCoinsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$sentCoinsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TransactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  receivedCoins<T extends Prisma.User$receivedCoinsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$receivedCoinsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TransactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   jobSubmissions<T extends Prisma.User$jobSubmissionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$jobSubmissionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$JobSubmissionsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  sessions<T extends Prisma.User$sessionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$sessionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  receivedCoins<T extends Prisma.User$receivedCoinsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$receivedCoinsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TransactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  sentCoins<T extends Prisma.User$sentCoinsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$sentCoinsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TransactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  transactions<T extends Prisma.User$transactionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$transactionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TransactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  jobsAsEmployee<T extends Prisma.User$jobsAsEmployeeArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$jobsAsEmployeeArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$JobPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2483,30 +2483,6 @@ export type User$accountsArgs<ExtArgs extends runtime.Types.Extensions.InternalA
 }
 
 /**
- * User.sessions
- */
-export type User$sessionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Session
-   */
-  select?: Prisma.SessionSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the Session
-   */
-  omit?: Prisma.SessionOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.SessionInclude<ExtArgs> | null
-  where?: Prisma.SessionWhereInput
-  orderBy?: Prisma.SessionOrderByWithRelationInput | Prisma.SessionOrderByWithRelationInput[]
-  cursor?: Prisma.SessionWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.SessionScalarFieldEnum | Prisma.SessionScalarFieldEnum[]
-}
-
-/**
  * User.jobs
  */
 export type User$jobsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2531,33 +2507,57 @@ export type User$jobsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs 
 }
 
 /**
- * User.jobsAsEmployee
+ * User.jobSubmissions
  */
-export type User$jobsAsEmployeeArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type User$jobSubmissionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the Job
+   * Select specific fields to fetch from the JobSubmissions
    */
-  select?: Prisma.JobSelect<ExtArgs> | null
+  select?: Prisma.JobSubmissionsSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the Job
+   * Omit specific fields from the JobSubmissions
    */
-  omit?: Prisma.JobOmit<ExtArgs> | null
+  omit?: Prisma.JobSubmissionsOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.JobInclude<ExtArgs> | null
-  where?: Prisma.JobWhereInput
-  orderBy?: Prisma.JobOrderByWithRelationInput | Prisma.JobOrderByWithRelationInput[]
-  cursor?: Prisma.JobWhereUniqueInput
+  include?: Prisma.JobSubmissionsInclude<ExtArgs> | null
+  where?: Prisma.JobSubmissionsWhereInput
+  orderBy?: Prisma.JobSubmissionsOrderByWithRelationInput | Prisma.JobSubmissionsOrderByWithRelationInput[]
+  cursor?: Prisma.JobSubmissionsWhereUniqueInput
   take?: number
   skip?: number
-  distinct?: Prisma.JobScalarFieldEnum | Prisma.JobScalarFieldEnum[]
+  distinct?: Prisma.JobSubmissionsScalarFieldEnum | Prisma.JobSubmissionsScalarFieldEnum[]
 }
 
 /**
- * User.transactions
+ * User.sessions
  */
-export type User$transactionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type User$sessionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Session
+   */
+  select?: Prisma.SessionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Session
+   */
+  omit?: Prisma.SessionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SessionInclude<ExtArgs> | null
+  where?: Prisma.SessionWhereInput
+  orderBy?: Prisma.SessionOrderByWithRelationInput | Prisma.SessionOrderByWithRelationInput[]
+  cursor?: Prisma.SessionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SessionScalarFieldEnum | Prisma.SessionScalarFieldEnum[]
+}
+
+/**
+ * User.receivedCoins
+ */
+export type User$receivedCoinsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
    * Select specific fields to fetch from the Transaction
    */
@@ -2603,9 +2603,9 @@ export type User$sentCoinsArgs<ExtArgs extends runtime.Types.Extensions.Internal
 }
 
 /**
- * User.receivedCoins
+ * User.transactions
  */
-export type User$receivedCoinsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type User$transactionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
    * Select specific fields to fetch from the Transaction
    */
@@ -2627,27 +2627,27 @@ export type User$receivedCoinsArgs<ExtArgs extends runtime.Types.Extensions.Inte
 }
 
 /**
- * User.jobSubmissions
+ * User.jobsAsEmployee
  */
-export type User$jobSubmissionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type User$jobsAsEmployeeArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the JobSubmissions
+   * Select specific fields to fetch from the Job
    */
-  select?: Prisma.JobSubmissionsSelect<ExtArgs> | null
+  select?: Prisma.JobSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the JobSubmissions
+   * Omit specific fields from the Job
    */
-  omit?: Prisma.JobSubmissionsOmit<ExtArgs> | null
+  omit?: Prisma.JobOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.JobSubmissionsInclude<ExtArgs> | null
-  where?: Prisma.JobSubmissionsWhereInput
-  orderBy?: Prisma.JobSubmissionsOrderByWithRelationInput | Prisma.JobSubmissionsOrderByWithRelationInput[]
-  cursor?: Prisma.JobSubmissionsWhereUniqueInput
+  include?: Prisma.JobInclude<ExtArgs> | null
+  where?: Prisma.JobWhereInput
+  orderBy?: Prisma.JobOrderByWithRelationInput | Prisma.JobOrderByWithRelationInput[]
+  cursor?: Prisma.JobWhereUniqueInput
   take?: number
   skip?: number
-  distinct?: Prisma.JobSubmissionsScalarFieldEnum | Prisma.JobSubmissionsScalarFieldEnum[]
+  distinct?: Prisma.JobScalarFieldEnum | Prisma.JobScalarFieldEnum[]
 }
 
 /**

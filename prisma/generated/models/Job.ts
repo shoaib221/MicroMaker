@@ -41,13 +41,13 @@ export type JobMinAggregateOutputType = {
   title: string | null
   description: string | null
   salary: number | null
-  employerId: string | null
-  required_employees: number | null
-  deadline: Date | null
-  submission_info: string | null
-  imageUrl: string | null
   categoryId: string | null
   createdAt: Date | null
+  deadline: Date | null
+  employerId: string | null
+  imageUrl: string | null
+  required_employees: number | null
+  submission_info: string | null
 }
 
 export type JobMaxAggregateOutputType = {
@@ -55,13 +55,13 @@ export type JobMaxAggregateOutputType = {
   title: string | null
   description: string | null
   salary: number | null
-  employerId: string | null
-  required_employees: number | null
-  deadline: Date | null
-  submission_info: string | null
-  imageUrl: string | null
   categoryId: string | null
   createdAt: Date | null
+  deadline: Date | null
+  employerId: string | null
+  imageUrl: string | null
+  required_employees: number | null
+  submission_info: string | null
 }
 
 export type JobCountAggregateOutputType = {
@@ -69,13 +69,13 @@ export type JobCountAggregateOutputType = {
   title: number
   description: number
   salary: number
-  employerId: number
-  required_employees: number
-  deadline: number
-  submission_info: number
-  imageUrl: number
   categoryId: number
   createdAt: number
+  deadline: number
+  employerId: number
+  imageUrl: number
+  required_employees: number
+  submission_info: number
   _all: number
 }
 
@@ -95,13 +95,13 @@ export type JobMinAggregateInputType = {
   title?: true
   description?: true
   salary?: true
-  employerId?: true
-  required_employees?: true
-  deadline?: true
-  submission_info?: true
-  imageUrl?: true
   categoryId?: true
   createdAt?: true
+  deadline?: true
+  employerId?: true
+  imageUrl?: true
+  required_employees?: true
+  submission_info?: true
 }
 
 export type JobMaxAggregateInputType = {
@@ -109,13 +109,13 @@ export type JobMaxAggregateInputType = {
   title?: true
   description?: true
   salary?: true
-  employerId?: true
-  required_employees?: true
-  deadline?: true
-  submission_info?: true
-  imageUrl?: true
   categoryId?: true
   createdAt?: true
+  deadline?: true
+  employerId?: true
+  imageUrl?: true
+  required_employees?: true
+  submission_info?: true
 }
 
 export type JobCountAggregateInputType = {
@@ -123,13 +123,13 @@ export type JobCountAggregateInputType = {
   title?: true
   description?: true
   salary?: true
-  employerId?: true
-  required_employees?: true
-  deadline?: true
-  submission_info?: true
-  imageUrl?: true
   categoryId?: true
   createdAt?: true
+  deadline?: true
+  employerId?: true
+  imageUrl?: true
+  required_employees?: true
+  submission_info?: true
   _all?: true
 }
 
@@ -224,13 +224,13 @@ export type JobGroupByOutputType = {
   title: string
   description: string | null
   salary: number
-  employerId: string
-  required_employees: number
-  deadline: Date
-  submission_info: string | null
-  imageUrl: string | null
   categoryId: string
   createdAt: Date
+  deadline: Date
+  employerId: string
+  imageUrl: string | null
+  required_employees: number
+  submission_info: string | null
   _count: JobCountAggregateOutputType | null
   _avg: JobAvgAggregateOutputType | null
   _sum: JobSumAggregateOutputType | null
@@ -261,17 +261,17 @@ export type JobWhereInput = {
   title?: Prisma.StringFilter<"Job"> | string
   description?: Prisma.StringNullableFilter<"Job"> | string | null
   salary?: Prisma.IntFilter<"Job"> | number
-  employerId?: Prisma.StringFilter<"Job"> | string
-  required_employees?: Prisma.IntFilter<"Job"> | number
-  deadline?: Prisma.DateTimeFilter<"Job"> | Date | string
-  submission_info?: Prisma.StringNullableFilter<"Job"> | string | null
-  imageUrl?: Prisma.StringNullableFilter<"Job"> | string | null
   categoryId?: Prisma.StringFilter<"Job"> | string
   createdAt?: Prisma.DateTimeFilter<"Job"> | Date | string
-  employer?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
-  employees?: Prisma.UserListRelationFilter
-  submissions?: Prisma.JobSubmissionsListRelationFilter
+  deadline?: Prisma.DateTimeFilter<"Job"> | Date | string
+  employerId?: Prisma.StringFilter<"Job"> | string
+  imageUrl?: Prisma.StringNullableFilter<"Job"> | string | null
+  required_employees?: Prisma.IntFilter<"Job"> | number
+  submission_info?: Prisma.StringNullableFilter<"Job"> | string | null
   category?: Prisma.XOR<Prisma.JobCategoryScalarRelationFilter, Prisma.JobCategoryWhereInput>
+  employer?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  submissions?: Prisma.JobSubmissionsListRelationFilter
+  employees?: Prisma.UserListRelationFilter
 }
 
 export type JobOrderByWithRelationInput = {
@@ -279,17 +279,17 @@ export type JobOrderByWithRelationInput = {
   title?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   salary?: Prisma.SortOrder
-  employerId?: Prisma.SortOrder
-  required_employees?: Prisma.SortOrder
-  deadline?: Prisma.SortOrder
-  submission_info?: Prisma.SortOrderInput | Prisma.SortOrder
-  imageUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   categoryId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
-  employer?: Prisma.UserOrderByWithRelationInput
-  employees?: Prisma.UserOrderByRelationAggregateInput
-  submissions?: Prisma.JobSubmissionsOrderByRelationAggregateInput
+  deadline?: Prisma.SortOrder
+  employerId?: Prisma.SortOrder
+  imageUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  required_employees?: Prisma.SortOrder
+  submission_info?: Prisma.SortOrderInput | Prisma.SortOrder
   category?: Prisma.JobCategoryOrderByWithRelationInput
+  employer?: Prisma.UserOrderByWithRelationInput
+  submissions?: Prisma.JobSubmissionsOrderByRelationAggregateInput
+  employees?: Prisma.UserOrderByRelationAggregateInput
 }
 
 export type JobWhereUniqueInput = Prisma.AtLeast<{
@@ -300,17 +300,17 @@ export type JobWhereUniqueInput = Prisma.AtLeast<{
   title?: Prisma.StringFilter<"Job"> | string
   description?: Prisma.StringNullableFilter<"Job"> | string | null
   salary?: Prisma.IntFilter<"Job"> | number
-  employerId?: Prisma.StringFilter<"Job"> | string
-  required_employees?: Prisma.IntFilter<"Job"> | number
-  deadline?: Prisma.DateTimeFilter<"Job"> | Date | string
-  submission_info?: Prisma.StringNullableFilter<"Job"> | string | null
-  imageUrl?: Prisma.StringNullableFilter<"Job"> | string | null
   categoryId?: Prisma.StringFilter<"Job"> | string
   createdAt?: Prisma.DateTimeFilter<"Job"> | Date | string
-  employer?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
-  employees?: Prisma.UserListRelationFilter
-  submissions?: Prisma.JobSubmissionsListRelationFilter
+  deadline?: Prisma.DateTimeFilter<"Job"> | Date | string
+  employerId?: Prisma.StringFilter<"Job"> | string
+  imageUrl?: Prisma.StringNullableFilter<"Job"> | string | null
+  required_employees?: Prisma.IntFilter<"Job"> | number
+  submission_info?: Prisma.StringNullableFilter<"Job"> | string | null
   category?: Prisma.XOR<Prisma.JobCategoryScalarRelationFilter, Prisma.JobCategoryWhereInput>
+  employer?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  submissions?: Prisma.JobSubmissionsListRelationFilter
+  employees?: Prisma.UserListRelationFilter
 }, "id">
 
 export type JobOrderByWithAggregationInput = {
@@ -318,13 +318,13 @@ export type JobOrderByWithAggregationInput = {
   title?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   salary?: Prisma.SortOrder
-  employerId?: Prisma.SortOrder
-  required_employees?: Prisma.SortOrder
-  deadline?: Prisma.SortOrder
-  submission_info?: Prisma.SortOrderInput | Prisma.SortOrder
-  imageUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   categoryId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  deadline?: Prisma.SortOrder
+  employerId?: Prisma.SortOrder
+  imageUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  required_employees?: Prisma.SortOrder
+  submission_info?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.JobCountOrderByAggregateInput
   _avg?: Prisma.JobAvgOrderByAggregateInput
   _max?: Prisma.JobMaxOrderByAggregateInput
@@ -340,13 +340,13 @@ export type JobScalarWhereWithAggregatesInput = {
   title?: Prisma.StringWithAggregatesFilter<"Job"> | string
   description?: Prisma.StringNullableWithAggregatesFilter<"Job"> | string | null
   salary?: Prisma.IntWithAggregatesFilter<"Job"> | number
-  employerId?: Prisma.StringWithAggregatesFilter<"Job"> | string
-  required_employees?: Prisma.IntWithAggregatesFilter<"Job"> | number
-  deadline?: Prisma.DateTimeWithAggregatesFilter<"Job"> | Date | string
-  submission_info?: Prisma.StringNullableWithAggregatesFilter<"Job"> | string | null
-  imageUrl?: Prisma.StringNullableWithAggregatesFilter<"Job"> | string | null
   categoryId?: Prisma.StringWithAggregatesFilter<"Job"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Job"> | Date | string
+  deadline?: Prisma.DateTimeWithAggregatesFilter<"Job"> | Date | string
+  employerId?: Prisma.StringWithAggregatesFilter<"Job"> | string
+  imageUrl?: Prisma.StringNullableWithAggregatesFilter<"Job"> | string | null
+  required_employees?: Prisma.IntWithAggregatesFilter<"Job"> | number
+  submission_info?: Prisma.StringNullableWithAggregatesFilter<"Job"> | string | null
 }
 
 export type JobCreateInput = {
@@ -354,15 +354,15 @@ export type JobCreateInput = {
   title: string
   description?: string | null
   salary: number
-  required_employees?: number
-  deadline: Date | string
-  submission_info?: string | null
-  imageUrl?: string | null
   createdAt?: Date | string
-  employer: Prisma.UserCreateNestedOneWithoutJobsInput
-  employees?: Prisma.UserCreateNestedManyWithoutJobsAsEmployeeInput
-  submissions?: Prisma.JobSubmissionsCreateNestedManyWithoutJobInput
+  deadline: Date | string
+  imageUrl?: string | null
+  required_employees?: number
+  submission_info?: string | null
   category: Prisma.JobCategoryCreateNestedOneWithoutJobsInput
+  employer: Prisma.UserCreateNestedOneWithoutJobsInput
+  submissions?: Prisma.JobSubmissionsCreateNestedManyWithoutJobInput
+  employees?: Prisma.UserCreateNestedManyWithoutJobsAsEmployeeInput
 }
 
 export type JobUncheckedCreateInput = {
@@ -370,15 +370,15 @@ export type JobUncheckedCreateInput = {
   title: string
   description?: string | null
   salary: number
-  employerId: string
-  required_employees?: number
-  deadline: Date | string
-  submission_info?: string | null
-  imageUrl?: string | null
   categoryId: string
   createdAt?: Date | string
-  employees?: Prisma.UserUncheckedCreateNestedManyWithoutJobsAsEmployeeInput
+  deadline: Date | string
+  employerId: string
+  imageUrl?: string | null
+  required_employees?: number
+  submission_info?: string | null
   submissions?: Prisma.JobSubmissionsUncheckedCreateNestedManyWithoutJobInput
+  employees?: Prisma.UserUncheckedCreateNestedManyWithoutJobsAsEmployeeInput
 }
 
 export type JobUpdateInput = {
@@ -386,15 +386,15 @@ export type JobUpdateInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   salary?: Prisma.IntFieldUpdateOperationsInput | number
-  required_employees?: Prisma.IntFieldUpdateOperationsInput | number
-  deadline?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  submission_info?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  employer?: Prisma.UserUpdateOneRequiredWithoutJobsNestedInput
-  employees?: Prisma.UserUpdateManyWithoutJobsAsEmployeeNestedInput
-  submissions?: Prisma.JobSubmissionsUpdateManyWithoutJobNestedInput
+  deadline?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  required_employees?: Prisma.IntFieldUpdateOperationsInput | number
+  submission_info?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   category?: Prisma.JobCategoryUpdateOneRequiredWithoutJobsNestedInput
+  employer?: Prisma.UserUpdateOneRequiredWithoutJobsNestedInput
+  submissions?: Prisma.JobSubmissionsUpdateManyWithoutJobNestedInput
+  employees?: Prisma.UserUpdateManyWithoutJobsAsEmployeeNestedInput
 }
 
 export type JobUncheckedUpdateInput = {
@@ -402,15 +402,15 @@ export type JobUncheckedUpdateInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   salary?: Prisma.IntFieldUpdateOperationsInput | number
-  employerId?: Prisma.StringFieldUpdateOperationsInput | string
-  required_employees?: Prisma.IntFieldUpdateOperationsInput | number
-  deadline?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  submission_info?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   categoryId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  employees?: Prisma.UserUncheckedUpdateManyWithoutJobsAsEmployeeNestedInput
+  deadline?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  employerId?: Prisma.StringFieldUpdateOperationsInput | string
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  required_employees?: Prisma.IntFieldUpdateOperationsInput | number
+  submission_info?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   submissions?: Prisma.JobSubmissionsUncheckedUpdateManyWithoutJobNestedInput
+  employees?: Prisma.UserUncheckedUpdateManyWithoutJobsAsEmployeeNestedInput
 }
 
 export type JobCreateManyInput = {
@@ -418,13 +418,13 @@ export type JobCreateManyInput = {
   title: string
   description?: string | null
   salary: number
-  employerId: string
-  required_employees?: number
-  deadline: Date | string
-  submission_info?: string | null
-  imageUrl?: string | null
   categoryId: string
   createdAt?: Date | string
+  deadline: Date | string
+  employerId: string
+  imageUrl?: string | null
+  required_employees?: number
+  submission_info?: string | null
 }
 
 export type JobUpdateManyMutationInput = {
@@ -432,11 +432,11 @@ export type JobUpdateManyMutationInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   salary?: Prisma.IntFieldUpdateOperationsInput | number
-  required_employees?: Prisma.IntFieldUpdateOperationsInput | number
-  deadline?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  submission_info?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deadline?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  required_employees?: Prisma.IntFieldUpdateOperationsInput | number
+  submission_info?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type JobUncheckedUpdateManyInput = {
@@ -444,13 +444,13 @@ export type JobUncheckedUpdateManyInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   salary?: Prisma.IntFieldUpdateOperationsInput | number
-  employerId?: Prisma.StringFieldUpdateOperationsInput | string
-  required_employees?: Prisma.IntFieldUpdateOperationsInput | number
-  deadline?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  submission_info?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   categoryId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deadline?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  employerId?: Prisma.StringFieldUpdateOperationsInput | string
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  required_employees?: Prisma.IntFieldUpdateOperationsInput | number
+  submission_info?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type JobListRelationFilter = {
@@ -468,13 +468,13 @@ export type JobCountOrderByAggregateInput = {
   title?: Prisma.SortOrder
   description?: Prisma.SortOrder
   salary?: Prisma.SortOrder
-  employerId?: Prisma.SortOrder
-  required_employees?: Prisma.SortOrder
-  deadline?: Prisma.SortOrder
-  submission_info?: Prisma.SortOrder
-  imageUrl?: Prisma.SortOrder
   categoryId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  deadline?: Prisma.SortOrder
+  employerId?: Prisma.SortOrder
+  imageUrl?: Prisma.SortOrder
+  required_employees?: Prisma.SortOrder
+  submission_info?: Prisma.SortOrder
 }
 
 export type JobAvgOrderByAggregateInput = {
@@ -487,13 +487,13 @@ export type JobMaxOrderByAggregateInput = {
   title?: Prisma.SortOrder
   description?: Prisma.SortOrder
   salary?: Prisma.SortOrder
-  employerId?: Prisma.SortOrder
-  required_employees?: Prisma.SortOrder
-  deadline?: Prisma.SortOrder
-  submission_info?: Prisma.SortOrder
-  imageUrl?: Prisma.SortOrder
   categoryId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  deadline?: Prisma.SortOrder
+  employerId?: Prisma.SortOrder
+  imageUrl?: Prisma.SortOrder
+  required_employees?: Prisma.SortOrder
+  submission_info?: Prisma.SortOrder
 }
 
 export type JobMinOrderByAggregateInput = {
@@ -501,13 +501,13 @@ export type JobMinOrderByAggregateInput = {
   title?: Prisma.SortOrder
   description?: Prisma.SortOrder
   salary?: Prisma.SortOrder
-  employerId?: Prisma.SortOrder
-  required_employees?: Prisma.SortOrder
-  deadline?: Prisma.SortOrder
-  submission_info?: Prisma.SortOrder
-  imageUrl?: Prisma.SortOrder
   categoryId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  deadline?: Prisma.SortOrder
+  employerId?: Prisma.SortOrder
+  imageUrl?: Prisma.SortOrder
+  required_employees?: Prisma.SortOrder
+  submission_info?: Prisma.SortOrder
 }
 
 export type JobSumOrderByAggregateInput = {
@@ -661,14 +661,14 @@ export type JobCreateWithoutEmployerInput = {
   title: string
   description?: string | null
   salary: number
-  required_employees?: number
-  deadline: Date | string
-  submission_info?: string | null
-  imageUrl?: string | null
   createdAt?: Date | string
-  employees?: Prisma.UserCreateNestedManyWithoutJobsAsEmployeeInput
-  submissions?: Prisma.JobSubmissionsCreateNestedManyWithoutJobInput
+  deadline: Date | string
+  imageUrl?: string | null
+  required_employees?: number
+  submission_info?: string | null
   category: Prisma.JobCategoryCreateNestedOneWithoutJobsInput
+  submissions?: Prisma.JobSubmissionsCreateNestedManyWithoutJobInput
+  employees?: Prisma.UserCreateNestedManyWithoutJobsAsEmployeeInput
 }
 
 export type JobUncheckedCreateWithoutEmployerInput = {
@@ -676,14 +676,14 @@ export type JobUncheckedCreateWithoutEmployerInput = {
   title: string
   description?: string | null
   salary: number
-  required_employees?: number
-  deadline: Date | string
-  submission_info?: string | null
-  imageUrl?: string | null
   categoryId: string
   createdAt?: Date | string
-  employees?: Prisma.UserUncheckedCreateNestedManyWithoutJobsAsEmployeeInput
+  deadline: Date | string
+  imageUrl?: string | null
+  required_employees?: number
+  submission_info?: string | null
   submissions?: Prisma.JobSubmissionsUncheckedCreateNestedManyWithoutJobInput
+  employees?: Prisma.UserUncheckedCreateNestedManyWithoutJobsAsEmployeeInput
 }
 
 export type JobCreateOrConnectWithoutEmployerInput = {
@@ -701,14 +701,14 @@ export type JobCreateWithoutEmployeesInput = {
   title: string
   description?: string | null
   salary: number
-  required_employees?: number
-  deadline: Date | string
-  submission_info?: string | null
-  imageUrl?: string | null
   createdAt?: Date | string
+  deadline: Date | string
+  imageUrl?: string | null
+  required_employees?: number
+  submission_info?: string | null
+  category: Prisma.JobCategoryCreateNestedOneWithoutJobsInput
   employer: Prisma.UserCreateNestedOneWithoutJobsInput
   submissions?: Prisma.JobSubmissionsCreateNestedManyWithoutJobInput
-  category: Prisma.JobCategoryCreateNestedOneWithoutJobsInput
 }
 
 export type JobUncheckedCreateWithoutEmployeesInput = {
@@ -716,13 +716,13 @@ export type JobUncheckedCreateWithoutEmployeesInput = {
   title: string
   description?: string | null
   salary: number
-  employerId: string
-  required_employees?: number
-  deadline: Date | string
-  submission_info?: string | null
-  imageUrl?: string | null
   categoryId: string
   createdAt?: Date | string
+  deadline: Date | string
+  employerId: string
+  imageUrl?: string | null
+  required_employees?: number
+  submission_info?: string | null
   submissions?: Prisma.JobSubmissionsUncheckedCreateNestedManyWithoutJobInput
 }
 
@@ -755,13 +755,13 @@ export type JobScalarWhereInput = {
   title?: Prisma.StringFilter<"Job"> | string
   description?: Prisma.StringNullableFilter<"Job"> | string | null
   salary?: Prisma.IntFilter<"Job"> | number
-  employerId?: Prisma.StringFilter<"Job"> | string
-  required_employees?: Prisma.IntFilter<"Job"> | number
-  deadline?: Prisma.DateTimeFilter<"Job"> | Date | string
-  submission_info?: Prisma.StringNullableFilter<"Job"> | string | null
-  imageUrl?: Prisma.StringNullableFilter<"Job"> | string | null
   categoryId?: Prisma.StringFilter<"Job"> | string
   createdAt?: Prisma.DateTimeFilter<"Job"> | Date | string
+  deadline?: Prisma.DateTimeFilter<"Job"> | Date | string
+  employerId?: Prisma.StringFilter<"Job"> | string
+  imageUrl?: Prisma.StringNullableFilter<"Job"> | string | null
+  required_employees?: Prisma.IntFilter<"Job"> | number
+  submission_info?: Prisma.StringNullableFilter<"Job"> | string | null
 }
 
 export type JobUpsertWithWhereUniqueWithoutEmployeesInput = {
@@ -785,14 +785,14 @@ export type JobCreateWithoutCategoryInput = {
   title: string
   description?: string | null
   salary: number
-  required_employees?: number
-  deadline: Date | string
-  submission_info?: string | null
-  imageUrl?: string | null
   createdAt?: Date | string
+  deadline: Date | string
+  imageUrl?: string | null
+  required_employees?: number
+  submission_info?: string | null
   employer: Prisma.UserCreateNestedOneWithoutJobsInput
-  employees?: Prisma.UserCreateNestedManyWithoutJobsAsEmployeeInput
   submissions?: Prisma.JobSubmissionsCreateNestedManyWithoutJobInput
+  employees?: Prisma.UserCreateNestedManyWithoutJobsAsEmployeeInput
 }
 
 export type JobUncheckedCreateWithoutCategoryInput = {
@@ -800,14 +800,14 @@ export type JobUncheckedCreateWithoutCategoryInput = {
   title: string
   description?: string | null
   salary: number
-  employerId: string
-  required_employees?: number
-  deadline: Date | string
-  submission_info?: string | null
-  imageUrl?: string | null
   createdAt?: Date | string
-  employees?: Prisma.UserUncheckedCreateNestedManyWithoutJobsAsEmployeeInput
+  deadline: Date | string
+  employerId: string
+  imageUrl?: string | null
+  required_employees?: number
+  submission_info?: string | null
   submissions?: Prisma.JobSubmissionsUncheckedCreateNestedManyWithoutJobInput
+  employees?: Prisma.UserUncheckedCreateNestedManyWithoutJobsAsEmployeeInput
 }
 
 export type JobCreateOrConnectWithoutCategoryInput = {
@@ -841,14 +841,14 @@ export type JobCreateWithoutSubmissionsInput = {
   title: string
   description?: string | null
   salary: number
-  required_employees?: number
-  deadline: Date | string
-  submission_info?: string | null
-  imageUrl?: string | null
   createdAt?: Date | string
+  deadline: Date | string
+  imageUrl?: string | null
+  required_employees?: number
+  submission_info?: string | null
+  category: Prisma.JobCategoryCreateNestedOneWithoutJobsInput
   employer: Prisma.UserCreateNestedOneWithoutJobsInput
   employees?: Prisma.UserCreateNestedManyWithoutJobsAsEmployeeInput
-  category: Prisma.JobCategoryCreateNestedOneWithoutJobsInput
 }
 
 export type JobUncheckedCreateWithoutSubmissionsInput = {
@@ -856,13 +856,13 @@ export type JobUncheckedCreateWithoutSubmissionsInput = {
   title: string
   description?: string | null
   salary: number
-  employerId: string
-  required_employees?: number
-  deadline: Date | string
-  submission_info?: string | null
-  imageUrl?: string | null
   categoryId: string
   createdAt?: Date | string
+  deadline: Date | string
+  employerId: string
+  imageUrl?: string | null
+  required_employees?: number
+  submission_info?: string | null
   employees?: Prisma.UserUncheckedCreateNestedManyWithoutJobsAsEmployeeInput
 }
 
@@ -887,14 +887,14 @@ export type JobUpdateWithoutSubmissionsInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   salary?: Prisma.IntFieldUpdateOperationsInput | number
-  required_employees?: Prisma.IntFieldUpdateOperationsInput | number
-  deadline?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  submission_info?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deadline?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  required_employees?: Prisma.IntFieldUpdateOperationsInput | number
+  submission_info?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  category?: Prisma.JobCategoryUpdateOneRequiredWithoutJobsNestedInput
   employer?: Prisma.UserUpdateOneRequiredWithoutJobsNestedInput
   employees?: Prisma.UserUpdateManyWithoutJobsAsEmployeeNestedInput
-  category?: Prisma.JobCategoryUpdateOneRequiredWithoutJobsNestedInput
 }
 
 export type JobUncheckedUpdateWithoutSubmissionsInput = {
@@ -902,13 +902,13 @@ export type JobUncheckedUpdateWithoutSubmissionsInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   salary?: Prisma.IntFieldUpdateOperationsInput | number
-  employerId?: Prisma.StringFieldUpdateOperationsInput | string
-  required_employees?: Prisma.IntFieldUpdateOperationsInput | number
-  deadline?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  submission_info?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   categoryId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deadline?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  employerId?: Prisma.StringFieldUpdateOperationsInput | string
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  required_employees?: Prisma.IntFieldUpdateOperationsInput | number
+  submission_info?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   employees?: Prisma.UserUncheckedUpdateManyWithoutJobsAsEmployeeNestedInput
 }
 
@@ -917,12 +917,12 @@ export type JobCreateManyEmployerInput = {
   title: string
   description?: string | null
   salary: number
-  required_employees?: number
-  deadline: Date | string
-  submission_info?: string | null
-  imageUrl?: string | null
   categoryId: string
   createdAt?: Date | string
+  deadline: Date | string
+  imageUrl?: string | null
+  required_employees?: number
+  submission_info?: string | null
 }
 
 export type JobUpdateWithoutEmployerInput = {
@@ -930,14 +930,14 @@ export type JobUpdateWithoutEmployerInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   salary?: Prisma.IntFieldUpdateOperationsInput | number
-  required_employees?: Prisma.IntFieldUpdateOperationsInput | number
-  deadline?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  submission_info?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  employees?: Prisma.UserUpdateManyWithoutJobsAsEmployeeNestedInput
-  submissions?: Prisma.JobSubmissionsUpdateManyWithoutJobNestedInput
+  deadline?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  required_employees?: Prisma.IntFieldUpdateOperationsInput | number
+  submission_info?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   category?: Prisma.JobCategoryUpdateOneRequiredWithoutJobsNestedInput
+  submissions?: Prisma.JobSubmissionsUpdateManyWithoutJobNestedInput
+  employees?: Prisma.UserUpdateManyWithoutJobsAsEmployeeNestedInput
 }
 
 export type JobUncheckedUpdateWithoutEmployerInput = {
@@ -945,14 +945,14 @@ export type JobUncheckedUpdateWithoutEmployerInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   salary?: Prisma.IntFieldUpdateOperationsInput | number
-  required_employees?: Prisma.IntFieldUpdateOperationsInput | number
-  deadline?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  submission_info?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   categoryId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  employees?: Prisma.UserUncheckedUpdateManyWithoutJobsAsEmployeeNestedInput
+  deadline?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  required_employees?: Prisma.IntFieldUpdateOperationsInput | number
+  submission_info?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   submissions?: Prisma.JobSubmissionsUncheckedUpdateManyWithoutJobNestedInput
+  employees?: Prisma.UserUncheckedUpdateManyWithoutJobsAsEmployeeNestedInput
 }
 
 export type JobUncheckedUpdateManyWithoutEmployerInput = {
@@ -960,12 +960,12 @@ export type JobUncheckedUpdateManyWithoutEmployerInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   salary?: Prisma.IntFieldUpdateOperationsInput | number
-  required_employees?: Prisma.IntFieldUpdateOperationsInput | number
-  deadline?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  submission_info?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   categoryId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deadline?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  required_employees?: Prisma.IntFieldUpdateOperationsInput | number
+  submission_info?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type JobUpdateWithoutEmployeesInput = {
@@ -973,14 +973,14 @@ export type JobUpdateWithoutEmployeesInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   salary?: Prisma.IntFieldUpdateOperationsInput | number
-  required_employees?: Prisma.IntFieldUpdateOperationsInput | number
-  deadline?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  submission_info?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deadline?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  required_employees?: Prisma.IntFieldUpdateOperationsInput | number
+  submission_info?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  category?: Prisma.JobCategoryUpdateOneRequiredWithoutJobsNestedInput
   employer?: Prisma.UserUpdateOneRequiredWithoutJobsNestedInput
   submissions?: Prisma.JobSubmissionsUpdateManyWithoutJobNestedInput
-  category?: Prisma.JobCategoryUpdateOneRequiredWithoutJobsNestedInput
 }
 
 export type JobUncheckedUpdateWithoutEmployeesInput = {
@@ -988,13 +988,13 @@ export type JobUncheckedUpdateWithoutEmployeesInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   salary?: Prisma.IntFieldUpdateOperationsInput | number
-  employerId?: Prisma.StringFieldUpdateOperationsInput | string
-  required_employees?: Prisma.IntFieldUpdateOperationsInput | number
-  deadline?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  submission_info?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   categoryId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deadline?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  employerId?: Prisma.StringFieldUpdateOperationsInput | string
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  required_employees?: Prisma.IntFieldUpdateOperationsInput | number
+  submission_info?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   submissions?: Prisma.JobSubmissionsUncheckedUpdateManyWithoutJobNestedInput
 }
 
@@ -1003,13 +1003,13 @@ export type JobUncheckedUpdateManyWithoutEmployeesInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   salary?: Prisma.IntFieldUpdateOperationsInput | number
-  employerId?: Prisma.StringFieldUpdateOperationsInput | string
-  required_employees?: Prisma.IntFieldUpdateOperationsInput | number
-  deadline?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  submission_info?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   categoryId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deadline?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  employerId?: Prisma.StringFieldUpdateOperationsInput | string
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  required_employees?: Prisma.IntFieldUpdateOperationsInput | number
+  submission_info?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type JobCreateManyCategoryInput = {
@@ -1017,12 +1017,12 @@ export type JobCreateManyCategoryInput = {
   title: string
   description?: string | null
   salary: number
-  employerId: string
-  required_employees?: number
-  deadline: Date | string
-  submission_info?: string | null
-  imageUrl?: string | null
   createdAt?: Date | string
+  deadline: Date | string
+  employerId: string
+  imageUrl?: string | null
+  required_employees?: number
+  submission_info?: string | null
 }
 
 export type JobUpdateWithoutCategoryInput = {
@@ -1030,14 +1030,14 @@ export type JobUpdateWithoutCategoryInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   salary?: Prisma.IntFieldUpdateOperationsInput | number
-  required_employees?: Prisma.IntFieldUpdateOperationsInput | number
-  deadline?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  submission_info?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deadline?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  required_employees?: Prisma.IntFieldUpdateOperationsInput | number
+  submission_info?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   employer?: Prisma.UserUpdateOneRequiredWithoutJobsNestedInput
-  employees?: Prisma.UserUpdateManyWithoutJobsAsEmployeeNestedInput
   submissions?: Prisma.JobSubmissionsUpdateManyWithoutJobNestedInput
+  employees?: Prisma.UserUpdateManyWithoutJobsAsEmployeeNestedInput
 }
 
 export type JobUncheckedUpdateWithoutCategoryInput = {
@@ -1045,14 +1045,14 @@ export type JobUncheckedUpdateWithoutCategoryInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   salary?: Prisma.IntFieldUpdateOperationsInput | number
-  employerId?: Prisma.StringFieldUpdateOperationsInput | string
-  required_employees?: Prisma.IntFieldUpdateOperationsInput | number
-  deadline?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  submission_info?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  employees?: Prisma.UserUncheckedUpdateManyWithoutJobsAsEmployeeNestedInput
+  deadline?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  employerId?: Prisma.StringFieldUpdateOperationsInput | string
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  required_employees?: Prisma.IntFieldUpdateOperationsInput | number
+  submission_info?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   submissions?: Prisma.JobSubmissionsUncheckedUpdateManyWithoutJobNestedInput
+  employees?: Prisma.UserUncheckedUpdateManyWithoutJobsAsEmployeeNestedInput
 }
 
 export type JobUncheckedUpdateManyWithoutCategoryInput = {
@@ -1060,12 +1060,12 @@ export type JobUncheckedUpdateManyWithoutCategoryInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   salary?: Prisma.IntFieldUpdateOperationsInput | number
-  employerId?: Prisma.StringFieldUpdateOperationsInput | string
-  required_employees?: Prisma.IntFieldUpdateOperationsInput | number
-  deadline?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  submission_info?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deadline?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  employerId?: Prisma.StringFieldUpdateOperationsInput | string
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  required_employees?: Prisma.IntFieldUpdateOperationsInput | number
+  submission_info?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 
@@ -1074,13 +1074,13 @@ export type JobUncheckedUpdateManyWithoutCategoryInput = {
  */
 
 export type JobCountOutputType = {
-  employees: number
   submissions: number
+  employees: number
 }
 
 export type JobCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  employees?: boolean | JobCountOutputTypeCountEmployeesArgs
   submissions?: boolean | JobCountOutputTypeCountSubmissionsArgs
+  employees?: boolean | JobCountOutputTypeCountEmployeesArgs
 }
 
 /**
@@ -1096,15 +1096,15 @@ export type JobCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensio
 /**
  * JobCountOutputType without action
  */
-export type JobCountOutputTypeCountEmployeesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.UserWhereInput
+export type JobCountOutputTypeCountSubmissionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.JobSubmissionsWhereInput
 }
 
 /**
  * JobCountOutputType without action
  */
-export type JobCountOutputTypeCountSubmissionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.JobSubmissionsWhereInput
+export type JobCountOutputTypeCountEmployeesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.UserWhereInput
 }
 
 
@@ -1113,17 +1113,17 @@ export type JobSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = ru
   title?: boolean
   description?: boolean
   salary?: boolean
-  employerId?: boolean
-  required_employees?: boolean
-  deadline?: boolean
-  submission_info?: boolean
-  imageUrl?: boolean
   categoryId?: boolean
   createdAt?: boolean
-  employer?: boolean | Prisma.UserDefaultArgs<ExtArgs>
-  employees?: boolean | Prisma.Job$employeesArgs<ExtArgs>
-  submissions?: boolean | Prisma.Job$submissionsArgs<ExtArgs>
+  deadline?: boolean
+  employerId?: boolean
+  imageUrl?: boolean
+  required_employees?: boolean
+  submission_info?: boolean
   category?: boolean | Prisma.JobCategoryDefaultArgs<ExtArgs>
+  employer?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  submissions?: boolean | Prisma.Job$submissionsArgs<ExtArgs>
+  employees?: boolean | Prisma.Job$employeesArgs<ExtArgs>
   _count?: boolean | Prisma.JobCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["job"]>
 
@@ -1132,15 +1132,15 @@ export type JobSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extension
   title?: boolean
   description?: boolean
   salary?: boolean
-  employerId?: boolean
-  required_employees?: boolean
-  deadline?: boolean
-  submission_info?: boolean
-  imageUrl?: boolean
   categoryId?: boolean
   createdAt?: boolean
-  employer?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  deadline?: boolean
+  employerId?: boolean
+  imageUrl?: boolean
+  required_employees?: boolean
+  submission_info?: boolean
   category?: boolean | Prisma.JobCategoryDefaultArgs<ExtArgs>
+  employer?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["job"]>
 
 export type JobSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1148,15 +1148,15 @@ export type JobSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extension
   title?: boolean
   description?: boolean
   salary?: boolean
-  employerId?: boolean
-  required_employees?: boolean
-  deadline?: boolean
-  submission_info?: boolean
-  imageUrl?: boolean
   categoryId?: boolean
   createdAt?: boolean
-  employer?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  deadline?: boolean
+  employerId?: boolean
+  imageUrl?: boolean
+  required_employees?: boolean
+  submission_info?: boolean
   category?: boolean | Prisma.JobCategoryDefaultArgs<ExtArgs>
+  employer?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["job"]>
 
 export type JobSelectScalar = {
@@ -1164,52 +1164,52 @@ export type JobSelectScalar = {
   title?: boolean
   description?: boolean
   salary?: boolean
-  employerId?: boolean
-  required_employees?: boolean
-  deadline?: boolean
-  submission_info?: boolean
-  imageUrl?: boolean
   categoryId?: boolean
   createdAt?: boolean
+  deadline?: boolean
+  employerId?: boolean
+  imageUrl?: boolean
+  required_employees?: boolean
+  submission_info?: boolean
 }
 
-export type JobOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "description" | "salary" | "employerId" | "required_employees" | "deadline" | "submission_info" | "imageUrl" | "categoryId" | "createdAt", ExtArgs["result"]["job"]>
+export type JobOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "description" | "salary" | "categoryId" | "createdAt" | "deadline" | "employerId" | "imageUrl" | "required_employees" | "submission_info", ExtArgs["result"]["job"]>
 export type JobInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  employer?: boolean | Prisma.UserDefaultArgs<ExtArgs>
-  employees?: boolean | Prisma.Job$employeesArgs<ExtArgs>
-  submissions?: boolean | Prisma.Job$submissionsArgs<ExtArgs>
   category?: boolean | Prisma.JobCategoryDefaultArgs<ExtArgs>
+  employer?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  submissions?: boolean | Prisma.Job$submissionsArgs<ExtArgs>
+  employees?: boolean | Prisma.Job$employeesArgs<ExtArgs>
   _count?: boolean | Prisma.JobCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type JobIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  employer?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   category?: boolean | Prisma.JobCategoryDefaultArgs<ExtArgs>
+  employer?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
 export type JobIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  employer?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   category?: boolean | Prisma.JobCategoryDefaultArgs<ExtArgs>
+  employer?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
 
 export type $JobPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Job"
   objects: {
-    employer: Prisma.$UserPayload<ExtArgs>
-    employees: Prisma.$UserPayload<ExtArgs>[]
-    submissions: Prisma.$JobSubmissionsPayload<ExtArgs>[]
     category: Prisma.$JobCategoryPayload<ExtArgs>
+    employer: Prisma.$UserPayload<ExtArgs>
+    submissions: Prisma.$JobSubmissionsPayload<ExtArgs>[]
+    employees: Prisma.$UserPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     title: string
     description: string | null
     salary: number
-    employerId: string
-    required_employees: number
-    deadline: Date
-    submission_info: string | null
-    imageUrl: string | null
     categoryId: string
     createdAt: Date
+    deadline: Date
+    employerId: string
+    imageUrl: string | null
+    required_employees: number
+    submission_info: string | null
   }, ExtArgs["result"]["job"]>
   composites: {}
 }
@@ -1604,10 +1604,10 @@ readonly fields: JobFieldRefs;
  */
 export interface Prisma__JobClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  employer<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  employees<T extends Prisma.Job$employeesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Job$employeesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  submissions<T extends Prisma.Job$submissionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Job$submissionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$JobSubmissionsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   category<T extends Prisma.JobCategoryDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.JobCategoryDefaultArgs<ExtArgs>>): Prisma.Prisma__JobCategoryClient<runtime.Types.Result.GetResult<Prisma.$JobCategoryPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  employer<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  submissions<T extends Prisma.Job$submissionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Job$submissionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$JobSubmissionsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  employees<T extends Prisma.Job$employeesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Job$employeesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1641,13 +1641,13 @@ export interface JobFieldRefs {
   readonly title: Prisma.FieldRef<"Job", 'String'>
   readonly description: Prisma.FieldRef<"Job", 'String'>
   readonly salary: Prisma.FieldRef<"Job", 'Int'>
-  readonly employerId: Prisma.FieldRef<"Job", 'String'>
-  readonly required_employees: Prisma.FieldRef<"Job", 'Int'>
-  readonly deadline: Prisma.FieldRef<"Job", 'DateTime'>
-  readonly submission_info: Prisma.FieldRef<"Job", 'String'>
-  readonly imageUrl: Prisma.FieldRef<"Job", 'String'>
   readonly categoryId: Prisma.FieldRef<"Job", 'String'>
   readonly createdAt: Prisma.FieldRef<"Job", 'DateTime'>
+  readonly deadline: Prisma.FieldRef<"Job", 'DateTime'>
+  readonly employerId: Prisma.FieldRef<"Job", 'String'>
+  readonly imageUrl: Prisma.FieldRef<"Job", 'String'>
+  readonly required_employees: Prisma.FieldRef<"Job", 'Int'>
+  readonly submission_info: Prisma.FieldRef<"Job", 'String'>
 }
     
 
@@ -2044,30 +2044,6 @@ export type JobDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.InternalA
 }
 
 /**
- * Job.employees
- */
-export type Job$employeesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the User
-   */
-  select?: Prisma.UserSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the User
-   */
-  omit?: Prisma.UserOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.UserInclude<ExtArgs> | null
-  where?: Prisma.UserWhereInput
-  orderBy?: Prisma.UserOrderByWithRelationInput | Prisma.UserOrderByWithRelationInput[]
-  cursor?: Prisma.UserWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.UserScalarFieldEnum | Prisma.UserScalarFieldEnum[]
-}
-
-/**
  * Job.submissions
  */
 export type Job$submissionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2089,6 +2065,30 @@ export type Job$submissionsArgs<ExtArgs extends runtime.Types.Extensions.Interna
   take?: number
   skip?: number
   distinct?: Prisma.JobSubmissionsScalarFieldEnum | Prisma.JobSubmissionsScalarFieldEnum[]
+}
+
+/**
+ * Job.employees
+ */
+export type Job$employeesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the User
+   */
+  select?: Prisma.UserSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the User
+   */
+  omit?: Prisma.UserOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  where?: Prisma.UserWhereInput
+  orderBy?: Prisma.UserOrderByWithRelationInput | Prisma.UserOrderByWithRelationInput[]
+  cursor?: Prisma.UserWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.UserScalarFieldEnum | Prisma.UserScalarFieldEnum[]
 }
 
 /**
