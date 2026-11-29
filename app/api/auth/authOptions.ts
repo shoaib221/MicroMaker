@@ -5,11 +5,18 @@ import GoogleProvider from "next-auth/providers/google";
 import CredentialsProvider from "next-auth/providers/credentials";
 import { prisma } from "@/prisma/client";
 import bcrypt from "bcrypt";
+import { envVar } from "@/config/env";
 
 
 export const authOptions: NextAuthOptions = {
-    providers: [
 
+
+    // for credential : CredentialsProvider.authorize -> callbacks.signIn -> jwt -> session 
+    // for google oauth: GoogleProvider -> callbacks.signIn -> jwt -> session 
+
+
+
+    providers: [
         CredentialsProvider({
             name: "Credentials",
             credentials: {
@@ -17,23 +24,20 @@ export const authOptions: NextAuthOptions = {
                 password: { label: "Password", type: "password" },
             },
             async authorize(credentials) {
+                console.log("authOptions Credential Provider authorize")
                 if (!credentials?.email || !credentials?.password) {
                     return null;
                 }
-
                 const user = await prisma.user.findUnique({
                     where: { email: credentials.email },
                 });
-
                 if (!user || !user.password) {
                     return null;
                 }
-
                 const isValidPassword = await bcrypt.compare(
                     credentials.password,
                     user.password
                 );
-
                 if (credentials.email === user.email && isValidPassword) {
                     return {
                         id: user.id,
@@ -42,73 +46,74 @@ export const authOptions: NextAuthOptions = {
                         role: user.role,
                     };
                 }
-
                 return null;
             },
         }),
-
-        GitHubProvider({
-            clientId: process.env.GITHUB_ID!,
-            clientSecret: process.env.GITHUB_SECRET!,
-        }),
-
         GoogleProvider({
-            clientId: process.env.GOOGLE_CLIENT_ID!,
-            clientSecret: process.env.GOOGLE_CLIENT_SECRET!,
+            clientId: envVar.google.clientId,
+            clientSecret: envVar.google.clientSecret,
+            httpOptions: {
+                timeout: 15000, // 15 seconds (in ms)
+            },
         }),
-
-
-
     ],
+
+    pages: {
+        signIn: "/login",
+        error: "/login", // optional: sends auth errors back to /login?error=...
+    },
     session: {
         strategy: "jwt",
     },
 
-    secret: process.env.NEXTAUTH_SECRET,
+    secret: envVar.nextAuth.secret,
 
 
     callbacks: {
+
         async signIn({ user, account }) {
-            // Only run for OAuth providers
+            console.log("authOptions signIn callback", user, account)
 
-            if (account?.provider === "google" || account?.provider === "github") {
-
-                console.log("signin callback ###")
-
+            if (account?.provider === "google") {
                 if (!user.email) {
-                    console.log(user, "No email from provider");
-                    user.email = `${user.name?.replace(/\s+/g, '.').toLowerCase()}${user.id}@oauth.com`;
+                    return false;
                 }
 
-                const existingUser = await prisma.user.findUnique({
-                    where: { email: user.email! },
-                });
+                const email = user.email.trim().toLowerCase();
 
-                console.log("signin callback *****");
-
-                console.log(existingUser)
-
-                if (!existingUser) {
-                    await prisma.user.create({
-                        data: {
-                            email: user.email!,
-                            name: user.name,
-                            image: user.image,
-                            password: "", // OAuth users won't have a password
-                            role: "worker", // default role
-                        },
+                try {
+                    let existingUser = await prisma.user.findUnique({
+                        where: { email },
                     });
-                }
 
-                
+                    if (!existingUser) {
+                        existingUser = await prisma.user.create({
+                            data: {
+                                email,
+                                name: user.name ?? "User",
+                                image: user.image ?? null,
+                                password: "",
+                                role: "worker",
+                            },
+                        });
+                    }
+
+                    user.id = String(existingUser.id);
+                    // (user as typeof user & { role?: string }).role = existingUser.role;
+                    return true;
+                } catch (error) {
+                    console.error("OAuth signIn DB error:", error);
+                    return false;
+                }
             }
 
-            return true; // allow login
+            return true;
         },
 
 
-        // Runs when token is created / updated
+        // Runs after token is created / updated
         async jwt({ token, user }) {
+            console.log("auth options jwt callback ", token, user)
             if (user) {
                 token.id = user.id;
                 token.email = user.email;
@@ -118,8 +123,9 @@ export const authOptions: NextAuthOptions = {
             return token;
         },
 
-        // Runs when session is returned to frontend
+        // Runs after session is returned to frontend
         async session({ session, token }) {
+            console.log("auth options session callback", session, token)
             if (session.user) {
                 //session.user.id = token.id;
                 session.user.email = token.email;
@@ -130,3 +136,4 @@ export const authOptions: NextAuthOptions = {
         },
     }
 }
+

@@ -5,6 +5,7 @@ import { signIn, signOut, useSession } from "next-auth/react";
 import { useForm } from "react-hook-form";
 import axios from "axios";
 import { toast } from "react-toastify";
+import { useRouter } from "next/navigation";
 
 
 const api = axios.create({
@@ -66,6 +67,8 @@ export default function RegisterForm() {
 
 
     const password = watch("password");
+
+    const router = useRouter()
 
 
     return (
@@ -217,7 +220,7 @@ export default function RegisterForm() {
                 <div className="text-center font-bold" >
                     Already have an account?
                     <button
-                        onClick={() => signIn()}
+                        onClick={() => router.push("/login")}
                         className="text-(--color3) hover:underline ml-1 cursor-pointer underline"
                     >
                         Sign In

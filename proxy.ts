@@ -2,23 +2,25 @@
 import { NextResponse } from "next/server";
 import { getToken } from "next-auth/jwt";
 import type { NextRequest } from "next/server";
+import { envVar } from "./config/env";
 
-const privateRoutes = ["/dashboard", "/profile", "/job/"];
+const privateRoutes = ["/dashboard", "/profile", "/job"];
 
-const UnauthorizedRoutes = ["/register", "/api/auth/signin"];
+const UnauthorizedRoutes = ["/register",  "/login" ];
 
 export async function proxy(req: NextRequest) {
     const token = await getToken({
         req,
-        secret: process.env.NEXTAUTH_SECRET,
+        secret: envVar.nextAuth.secret,
     });
 
-    console.log("cookies:", req.cookies.getAll());
+    console.log("cookies:", req.cookies.getAll(), envVar.nextAuth.url);
 
     if(!token) {
-        console.log("No token found.", token, process.env.NEXTAUTH_SECRET);
+        console.log("No token found.");
+        
     } else {
-        console.log("Token found. ", token, process.env.NEXTAUTH_SECRET);
+        console.log("Token found ", token);
     }
 
     const { pathname } = req.nextUrl;
@@ -29,7 +31,7 @@ export async function proxy(req: NextRequest) {
     }
 
     if (UnauthorizedRoutes.some((route) => pathname.startsWith(route)) && token) {
-        return NextResponse.redirect(new URL("/", req.url));
+        return NextResponse.redirect(new URL("/profile", req.url));
     }
 
     return NextResponse.next();
@@ -37,6 +39,6 @@ export async function proxy(req: NextRequest) {
 
 
 export const config = {
-    matcher: ["/dashboard/:path*", "/profile/:path*", "/register/:path*", "/api/auth/signin/:path*", "/job/:path*" ],
+    matcher: ["/dashboard/:path*", "/profile/:path*", "/register/:path*",  "/login/:path*", "/job/:path*" ],
 };
 

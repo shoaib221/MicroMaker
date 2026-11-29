@@ -18,7 +18,6 @@ export async function GET() {
         session,
         env_variables: {
             NEXTAUTH_URL: process.env.NEXTAUTH_URL,
-            GITHUB_ID: process.env.GITHUB_ID,
             DIRECT_URL: process.env.DIRECT_URL,
             CLOUDINARY_CLOUD_NAME: process.env.CLOUDINARY_CLOUD_NAME,
             CLOUDINARY_API_KEY: process.env.CLOUDINARY_API_KEY,
